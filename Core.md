@@ -320,7 +320,7 @@ type Locale = string // eg 'en', 'es'
 type i18nOptions = Record<Locale, i18n>
 ```
 
-To see a list of all of the text values that can be internationalized or replaced, check out the [default en file](src/i18n/en.json).
+To see a list of all of the text values that can be internationalized or replaced, check out the [default en file](https://github.com/Koniverse/SubWallet-Connect/blob/sw-dev/packages/core/src/i18n/en.json).
 Onboard is using the [ICU syntax](https://formatjs.io/docs/core-concepts/icu-syntax/) for formatting under the hood.
 
 For example, to update the connect interface language for Metamask, while giving a different message for other wallets, you can include the following:
