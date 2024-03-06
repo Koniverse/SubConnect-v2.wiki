@@ -124,7 +124,7 @@ For full documentation, check out the README.md for each package or the [docs pa
 - [SubWallet-Polkadot](https://github.com/Koniverse/SubWallet-Connect/wiki/SubWallet-Polkadot)
 - [WalletConnect-Polkadot](https://github.com/Koniverse/SubWallet-Connect/wiki/WalletConnect-Polkadot)
 - [Talisman](https://github.com/Koniverse/SubWallet-Connect/wiki/Talisman)
-- [Polkadot{.js}](https://github.com/Koniverse/SubWallet-Connect/wiki/Polkadot-Js)
+- [Polkadot{.js}](https://github.com/Koniverse/SubWallet-Connect/wiki/Polkadot%E2%80%90Js)
 - [Arcana](https://github.com/Koniverse/SubWallet-Connect/wiki/Arcana)
 - [Coinbase](https://github.com/Koniverse/SubWallet-Connect/wiki/Coinbase)
 - [Trust](https://github.com/Koniverse/SubWallet-Connect/wiki/Trust)
