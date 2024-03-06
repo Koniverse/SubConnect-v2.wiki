@@ -1,13 +1,13 @@
 # @subwallet-connect/ledger-polkadot
 
 ## Wallet module for connecting Ledger Substrate hardware wallets to subwallet-connect
-
-### Install
+ For more information on how to use the Ledger Substrate, please refer to the [@zondax/ledger-polkadot](https://github.com/Zondax/ledger-polkadot) and [@zondax/ledger-kusama](https://github.com/Zondax/ledger-kusama) Web3 app developers can refer to the [Ledger](https://developers.ledger.com/)
+ Install
 
 `npm i @subwallet-connect/ledger-polkadot`
 
 ### Options
-
+For Ledger Substrate, we currently support two main Substrate networks: Kusama and Polkadot. For more details on how to connect, you can refer to the example in our [demo](https://github.com/Koniverse/SubWallet-Connect/tree/develop/packages/demo).
 
 ```typescript
 type LedgerOptions= {
@@ -41,6 +41,8 @@ const onboard = Onboard({
 const connectedWallets = await onboard.connectWallet()
 console.log(connectedWallets)
 ```
+
+For hardware wallets with Substrate support, we will also provide a SubstrateProvider as the provider to implement interfaces, which include the following methods: `polkadot_signMessage`, `polkadot_sendTransaction`, `polkadot_requestAccounts`
 
 ### Filtering Platforms
 
@@ -86,3 +88,4 @@ type Platform =
   | 'mobile'
   | 'tablet'
 ```
+
