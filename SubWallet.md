@@ -1,6 +1,6 @@
 # @subwallet-connect/subwallet
 
-[Subwallet-Connect](https://w3o-demo.subwallet.app/) and [Web3-Onboard](https://onboard.blocknative.com/) is an open-source, framework-agnostic JavaScript library to onboard users to web3 apps. This package can be used to integrate [Arcana Wallet](https://docs.arcana.network/concepts/anwallet/index.html) support into SubWallet-Connect's "Connect Wallet" modal. 
+[Subwallet-Connect](https://w3o-demo.subwallet.app/) and [Web3-Onboard](https://onboard.blocknative.com/) is an open-source, framework-agnostic JavaScript library to onboard users to web3 apps.
 
 ### Install
 
