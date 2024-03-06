@@ -10,7 +10,7 @@ Utilizing the [Web3-Onboard](https://onboard.blocknative.com/)'s evm wallet inte
 
 ```typescript
 import Onboard from '@subwallet-connect/core'
-import TalismanModule from'@subwallet-connect/talisman'
+import TalismanModule from '@subwallet-connect/talisman'
 
 // initialize the module
 const talisman = TalismanModule ()
