@@ -149,37 +149,31 @@ For full documentation, check out the README.md for each package or the [docs pa
 
 - [Arcana](https://github.com/Koniverse/SubWallet-Connect/wiki/Arcana)
 - [Coinbase](https://github.com/Koniverse/SubWallet-Connect/wiki/Coinbase)
-- [Trust](packages/trust/README.md)
-- [WalletConnect](packages/walletconnect/README.md)
-- [Safe](packages/gnosis/README.md)
-- [Magic](packages/magic/README.md)
-- [Fortmatic](packages/fortmatic/README.md)
-- [Portis](packages/portis/README.md)
-- [MEW-Wallet](packages/mew-wallet/README.md)
-- [Web3Auth](packages/web3auth/README.md)
-- [Capsule](packages/capsule/README.md)
-- [Sequence](packages/sequence/README.md)
-- [Taho (previously Tally Ho)](packages/tallyho/README.md)
-- [Enkrypt](packages/enkrypt/README.md)
-- [Unstoppable Domains](packages/uauth/README.md)
-- [Frontier](packages/frontier/README.md)
-- [XDEFI](packages/xdefi/README.md)
-- [Infinity Wallet](packages/infinity-wallet/README.md)
-- [Frame](packages/frame/README.md)
-- [Blocto](packages/blocto/README.md)
-- [Particle Network](packages/particle-network/README.md)
+- [Trust](https://github.com/Koniverse/SubWallet-Connect/wiki/Trust)
+- [WalletConnect](https://github.com/Koniverse/SubWallet-Connect/wiki/WalletConnect)
+- [Magic](https://github.com/Koniverse/SubWallet-Connect/wiki/Magic)
+- [Fortmatic](https://github.com/Koniverse/SubWallet-Connect/wiki/Fortmatic)
+- [Portis](https://github.com/Koniverse/SubWallet-Connect/wiki/Portis)
+- [MEW-Wallet](https://github.com/Koniverse/SubWallet-Connect/wiki/Mew)
+- [Web3Auth](https://github.com/Koniverse/SubWallet-Connect/wiki/Web3Auth)
+- [Taho (previously Tally Ho)](https://github.com/Koniverse/SubWallet-Connect/wiki/Taho)
+- [Enkrypt](https://github.com/Koniverse/SubWallet-Connect/wiki/Enkrypt)
+- [Frontier](https://github.com/Koniverse/SubWallet-Connect/wiki/Frontier)
+- [Infinity Wallet](https://github.com/Koniverse/SubWallet-Connect/wiki/InfinityWallet)
+- [Frame](https://github.com/Koniverse/SubWallet-Connect/wiki/Frame)
+- [Blocto](https://github.com/Koniverse/SubWallet-Connect/wiki/Blockto)
 
 **Hardware Wallets**
 
-- [Ledger](packages/ledger/README.md)
-- [Trezor](packages/trezor/README.md)
-- [Keystone](packages/keystone/README.md)
-- [KeepKey](packages/keepkey/README.md)
-- [D'CENT](packages/dcent/README.md)
+- [Ledger](https://github.com/Koniverse/SubWallet-Connect/wiki/Ledger)
+- [Trezor](https://github.com/Koniverse/SubWallet-Connect/wiki/Trezor)
+- [Keystone](https://github.com/Koniverse/SubWallet-Connect/wiki/Keystone)
+- [KeepKey](https://github.com/Koniverse/SubWallet-Connect/wiki/KeepKey)
+- [D'CENT](https://github.com/Koniverse/SubWallet-Connect/wiki/D'CENT)
 
 **Frameworks**
 
-- [React](packages/react/README.md)
+- [React](https://github.com/Koniverse/SubWallet-Connect/wiki/React)
 
 
 ## Test out the demo app
