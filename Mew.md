@@ -1,7 +1,34 @@
 # @subwallet-connect/mew
 
 ## (Deprecated) Wallet module for connecting WalletLink to subwallet-connect
-_Use [subwallet-connect/mew-wallet](../mew-wallet/README.md)_
+
+### Install
+
+**NPM**
+`npm i @subwallet-connect/core @subwallet-connect/mew-wallet`
+
+**Yarn**
+`yarn add @subwallet-connect/core @subwallet-connect/mew-wallet`
+
+## Usage
+
+```typescript
+import Onboard from '@subwallet-connect/core'
+import mewWallet from '@subwallet-connect/mew-wallet'
+
+const mewWalletModule = mewWallet()
+
+const onboard = Onboard({
+  // ... other Onboard options
+  wallets: [
+    mewWalletModule
+    //... other wallets
+  ]
+})
+
+const connectedWallets = await onboard.connectWallet()
+console.log(connectedWallets)
+```
 
 ## Wallet module for connecting Mew wallet to web3-onboard
 
