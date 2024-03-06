@@ -370,7 +370,9 @@ type ContainerElements = {
 **`accountCenter`**
 An object that defines whether the account center UI (default and minimal) is enabled and it's position on the screen. Currently the account center is enabled for both desktop and mobile devices.
 
-<img alt="Account Center UI Component" src="https://github.com/blocknative/web3-onboard/blob/develop/assets/account-center-example.png?raw=true" />
+<img alt="Account Center UI Component" src="https://github.com/Koniverse/SubWallet-Connect/assets/139972251/86514781-71b2-4b18-913a-d46f49ca4fa6" width="632px" height="1018px"/>
+
+
 
 ```typescript
 type AccountCenter = {
@@ -429,10 +431,14 @@ type AccountCenterPosition =
 
 Notify is a feature that provides transaction notifications for all connected wallets on the current blockchain. This document will provide you with an overview of Notify and guide you through the process of integrating it into your decentralized application (DApp).
 
-<img alt="Notify UI Components" src="https://github.com/blocknative/web3-onboard/blob/develop/assets/notify-example.png?raw=true" />
+<img alt="Notify UI Components" src="https://github.com/Koniverse/SubWallet-Connect/assets/139972251/9a4c3dbc-e9a3-4e34-810a-dacc5e16d8b6" />
+<img alt="Notify UI Components" src="https://github.com/Koniverse/SubWallet-Connect/assets/139972251/bd4dd43c-4ed6-4da9-9701-f598872b8223" />
+<img alt="Notify UI Components" src="https://github.com/Koniverse/SubWallet-Connect/assets/139972251/7841e431-880d-4001-9bed-3dc0b355ee85" />
+
 
 To enable transaction notifications and updates simply add your Blocknative `apiKey`([sign up for free](https://explorer.blocknative.com/account)) to the web3-onboard configurations as the value to the `apiKey` prop and thats it!
-Transaction notifications will be shown for all transactions occurring on supported chains for all of the users connected wallets.
+Transaction notifications will be shown for all transactions occurrin
+g on supported chains for all of the users connected wallets.
 When switching chains, the previous chain listeners remain active for 60 seconds to allow the capture and report of any remaining transactions that may be in flight.
 
 Notifications are by default positioned in the same location as the Account Center (if enabled) or can be positioned separately using the `position` property.
@@ -520,7 +526,7 @@ type Notify = {
   position: CommonPositions
 }
 
-type CommonPositions = 'topRight' | 'bottomRight' | 'bottomLeft' | 'topLeft'
+type CommonPositions = 'topRight' | 'bottomRight' | 'bottomLeft' | 'topLeft' | 'topCenter'
 
 type TransactionHandlerReturn = CustomNotification | boolean | void
 
@@ -581,8 +587,8 @@ interface UpdateNotification {
 Putting it all together, here is an example initialization with the injected wallet modules:
 
 ```javascript
-import Onboard from '@web3-onboard/core'
-import injectedModule from '@web3-onboard/injected-wallets'
+import Onboard from '@subwallet-connect/core'
+import injectedModule from '@subwallet-connect/injected-wallets'
 
 const injected = injectedModule()
 
@@ -648,6 +654,50 @@ const onboard = Onboard({
       token: 'FTM',
       label: 'Fantom Mainnet',
       rpcUrl: 'https://rpc.ftm.tools/'
+    }
+  ],
+  chainsPolkadot:[
+    {
+      id: '0xe143f23803ac50e8f6f8e62695d1ce9e4e1d68aa36c1cd2cfd15340213f3423e' ,
+      token: 'WND',
+      decimal : 12,
+      label: 'Westend',
+      blockExplorerUrl: 'westend.subscan.io',
+      namespace: 'substrate'
+    },
+    {
+      id: '0x91b171bb158e2d3848fa23a9f1c25182fb8e20313b2c1eb49219da7a70ce90c3',
+      namespace: 'substrate',
+      token: 'DOT',
+      label: 'Polkadot',
+      blockExplorerUrl: `polkadot.api.subscan.io`,
+      decimal: 10
+    },
+    {
+      id: '0x68d56f15f85d3136970ec16946040bc1752654e906147f7e43e9d539d7c3de2f',
+      label: 'Polkadot Asset Hub',
+      namespace: 'substrate',
+      decimal: 10,
+      token: 'DOT',
+      blockExplorerUrl: 'assethub-polkadot.subscan.io',
+    },
+
+    {
+      id: '0xb0a8d493285c2df73290dfb7e61f870f17b41801197a149ca93654499ea3dafe',
+      label: 'Kusama',
+      decimal: 12,
+      namespace: 'substrate',
+      token: 'KSM',
+      blockExplorerUrl: 'kusama.api.subscan.io'
+    },
+
+    {
+      id: '0x48239ef607d7928874027a43a67689209727dfb3d3dc5e5b03a39bdc2eda771a',
+      label: 'Kusama Asset Hub',
+      decimal: 12,
+      namespace: 'substrate',
+      token: 'KSM',
+      blockExplorerUrl: 'assethub-kusama.subscan.io'
     }
   ],
   appMetadata: {
@@ -790,9 +840,10 @@ type AppState = {
 }
 
 type Chain {
-  namespace?: 'evm'
+  namespace: 'evm'|'substrate
   id: ChainId
-  rpcUrl: string
+  rpcUrl?: string
+  blockExplorerUrl?: string
   label: string
   token: TokenSymbol
   color?: string
@@ -800,12 +851,17 @@ type Chain {
 }
 
 type WalletState = {
-  label: string
-  icon: string
-  provider: EIP1193Provider
+  label: string //  wallet name
+  icon: string // wallet icon svg string
+  provider: EIP1193Provider | SubstrateProvider
   accounts: Account[]
+  // in future it will be possible that a wallet
+  // is connected to multiple chains at once
   chains: ConnectedChain[]
-  instance?: unknown
+  instance?: unknown,
+  signer ?: Signer | undefined,
+  metadata ?: InjectedMetadata,
+  type : 'evm' | 'substrate'
 }
 
 type Account = {
@@ -823,7 +879,7 @@ type Account = {
 }
 
 type ConnectedChain = {
-  namespace: 'evm'
+  namespace: 'evm' | 'substrate'
   id: ChainId
 }
 
@@ -846,7 +902,12 @@ type AccountCenterPosition =
 type WalletModule {
   label: string
   getIcon: () => Promise<string>
-  getInterface: (helpers: GetInterfaceHelpers) => Promise<WalletInterface>
+  getInterface: (helpers: GetInterfaceHelpers) =>
+      Promise<WalletInterface | WalletInterfaceSubstrate>
+
+  signer ?: Signer
+
+  metadata ?: InjectedMetadata
 }
 ```
 
@@ -894,21 +955,18 @@ A limited subset of internal actions are exposed to update the Onboard state.
 For updating the wallets that are displayed in the wallet selection modal. This can be used if the wallets you want to support is conditional on another user action within your app. The `setWalletModules` action is called with an updated array of wallets (the same wallets that are passed in on initialization)
 
 ```typescript
-import Onboard from '@web3-onboard/core'
-import injectedModule from '@web3-onboard/injected-wallets'
-import ledgerModule from '@web3-onboard/ledger'
-import trezorModule from '@web3-onboard/trezor'
+import Onboard from '@subwallet-connect/core'
+import injectedModule from '@subwallet-connect/injected-wallets'
+import subwalletPolkadotModule from '@subwallet-connect/subwallet-polkadot';
+import walletConnectPolkadotModule from '@subwallet-connect/walletconnect-polkadot';
 
 const injected = injectedModule()
-const ledger = ledgerModule()
-const trezor = trezorModule({
-  email: '<EMAIL_CONTACT>',
-  appUrl: '<APP_URL>'
-})
-
+const subwalletWallet = subwalletModule();
+const subwalletPolkadotWalet = subwalletPolkadotModule();
 // initialize with injected and hardware wallets
+
 const onboard = Onboard({
-  wallets: [injected, trezor, ledger],
+  wallets: [injected, subwalletWallet , subwalletPolkadotWalet ],
   chains: [
     {
       id: '0x1',
@@ -924,6 +982,24 @@ const onboard = Onboard({
       token: 'ETH',
       label: 'Base',
       rpcUrl: 'https://mainnet.base.org'
+    }
+  ],
+  chainsPolkadot:[
+    {
+      id: '0xe143f23803ac50e8f6f8e62695d1ce9e4e1d68aa36c1cd2cfd15340213f3423e' ,
+      token: 'WND',
+      decimal : 12,
+      label: 'Westend',
+      blockExplorerUrl: 'westend.subscan.io',
+      namespace: 'substrate'
+    },
+    {
+      id: '0x91b171bb158e2d3848fa23a9f1c25182fb8e20313b2c1eb49219da7a70ce90c3',
+      namespace: 'substrate',
+      token: 'DOT',
+      label: 'Polkadot',
+      blockExplorerUrl: `polkadot.api.subscan.io`,
+      decimal: 10
     }
   ]
 })
@@ -948,8 +1024,8 @@ The function also accepts a custom built `ThemingMap` object that contains all o
 Example:
 
 ```typescript
-import Onboard from '@web3-onboard/core'
-import injectedModule from '@web3-onboard/injected-wallets'
+import Onboard from '@subwallet-connect/core'
+import injectedModule from '@subwallet-connect/injected-wallets'
 
 const injected = injectedModule()
 
@@ -962,6 +1038,16 @@ const onboard = Onboard({
       token: 'ETH',
       label: 'Ethereum Mainnet',
       rpcUrl: `https://mainnet.infura.io/v3/${INFURA_KEY}`
+    }
+  ],
+ chainsPolkadot: [
+     {
+      id: '0x91b171bb158e2d3848fa23a9f1c25182fb8e20313b2c1eb49219da7a70ce90c3',
+      namespace: 'substrate',
+      token: 'DOT',
+      label: 'Polkadot',
+      blockExplorerUrl: `polkadot.api.subscan.io`,
+      decimal: 10
     }
   ]
 })
