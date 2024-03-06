@@ -102,14 +102,16 @@ import injectedModule from '@subwallet-connect/injected-wallets'
 
 const INFURA_KEY = ''
 
-const ethereumRopsten = {
-  id: '0x3',
-  token: 'rETH',
-  label: 'Ethereum Ropsten',
-  rpcUrl: `https://ropsten.infura.io/v3/${INFURA_KEY}`
-}
+const ethereumMainet = {
+      id: '0x1',
+      namespace: 'evm',
+      token: 'ETH',
+      label: 'Ethereum Mainnet',
+      rpcUrl: `https://ethereum.publicnode.com`,
+      decimal: 18
+    },
 
-const chains = [ethereumRopsten]
+const chains = [ethereumMainet]
 const wallets = [injectedModule()]
 
 const web3Onboard = init({
@@ -162,12 +164,15 @@ type DisconnectOptions = {
 }
 
 type WalletState = {
-  label: string
-  icon: string
-  provider: EIP1193Provider
+  label: string 
+  icon: string 
+  provider: EIP1193Provider | SubstrateProvider
   accounts: Account[]
   chains: ConnectedChain[]
-  instance?: unknown
+  instance?: unknown,
+  signer ?: Signer | undefined,
+  metadata ?: InjectedMetadata,
+  type : 'evm' | 'substrate'
 }
 
 type WalletInit = (helpers: WalletHelpers) => WalletModule | WalletModule[] | null;
@@ -379,7 +384,7 @@ const sendTransactionWithPreFlightNotifications = async () => {
         type: 'hint',
         message: 'Custom hint notification created by the dapp',
         onClick: () =>
-          window.open(`https://www.blocknative.com`)
+          window.open(`https://web.subwallet.app`)
       })
     // Update your notification example below
     setTimeout(
