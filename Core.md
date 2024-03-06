@@ -1174,7 +1174,7 @@ Example:
 const balanceValue = Object.values(balance)[0]
 // if using ethers v6 this is:
 // ethersProvider = new ethers.BrowserProvider(wallet.provider, 'any')
-const ethersProvider = new ethers.providers.Web3Provider(provider, 'any')
+const ethersProvider = new ethers.providers.Web3Provider(provider as EIP1139Provider, 'any')
 
 const signer = ethersProvider.getSigner()
 const txDetails = {
@@ -1199,6 +1199,39 @@ const transactionHash = await onboard.state.actions.preflightNotifications({
   txDetails: txDetails
 })
 console.log(transactionHash)
+```
+```typescript
+  const api = new ApiPromise({
+      provider: new WsProvider(ws)
+    });
+ api.isReady().then(()=> {
+    const transferExtrinsic = this.api.tx.balances.transferKeepAlive(recipientAddress, amount)
+    try{
+      const sendTransaction = async (fn: (hash: string) => void) => {
+        let txHash_ = ''
+        if(!wallet?.signer) return;
+        await transferExtrinsic.signAndSend(senderAddress, { wallet?.signer }, ({ status, txHash }) => {
+          if (status.isInBlock) {
+            fn(txHash.toString());
+            console.log(`Completed at block hash #${status.asInBlock.toString()}`);
+          } else {
+            console.log(`Current status: ${status.type}`);
+          }
+        })
+        return txHash_;
+      }
+      const txDetails = {
+        to: recipientAddress,
+        value: amount
+      }
+
+     await web3Onboard.state.actions.preflightNotifications({
+        sendTransaction,
+        txDetails: txDetails
+      });
+     })
+ })
+ 
 ```
 
 ```typescript
@@ -1250,7 +1283,8 @@ When initializing Onboard you define a list of chains/networks that your app sup
 type SetChain = (options: SetChainOptions) => Promise<boolean>
 type SetChainOptions = {
   chainId: string // hex encoded string
-  chainNamespace?: 'evm' // defaults to 'evm' (currently the only valid value, but will add more in future updates)
+  chainNamespace?: 'evm'| 'substrate' // defaults to depend on the wallet type
+  blockExplorerUrl ?: string 
   wallet?: string // the wallet.label of the wallet to set chain
   rpcUrl?: string // if chain was instantiated without rpcUrl, include here. Used for network requests
   token?: string // if chain was instantiated without token, include here. Used for display, eg Ethereum Mainnet
@@ -1260,7 +1294,7 @@ type SetChainOptions = {
 const success = await onboard.setChain({ chainId: '0x89' })
 ```
 
-The `setChain` methods takes an options object with a `chainId` property hex encoded string for the chain id to switch to. The chain id must be one of the chains that Onboard was initialized with. If the wallet supports programatically adding and switching the chain, then the user will be prompted to do so, if not, then a modal will be displayed indicating to the user that they need to switch chains to continue. The `setChain` method returns a promise that resolves when either the user has confirmed the chain switch, or has dismissed the modal and resolves with a boolean indicating if the switch network was successful or not. The `setChain` method will by default switch the first wallet (the most recently connected) in the `wallets` array. A specific wallet can be targeted by passing in the `wallet.label` in the options object as the `wallet` parameter. If a chain was instantiated without an rpcUrl, token, or label, add these options for wallets that require this information for adding a new chain.
+The `setChain` methods takes an options object with a `chainId` property hex encoded string for the chain id to switch to. The chain id must be one of the chains that SubConnect was initialized with. If the wallet supports programatically adding and switching the chain, then the user will be prompted to do so, if not, then a modal will be displayed indicating to the user that they need to switch chains to continue. The `setChain` method returns a promise that resolves when either the user has confirmed the chain switch, or has dismissed the modal and resolves with a boolean indicating if the switch network was successful or not. The `setChain` method will by default switch the first wallet (the most recently connected) in the `wallets` array. A specific wallet can be targeted by passing in the `wallet.label` in the options object as the `wallet` parameter. If a chain was instantiated without an rpcUrl, token, or label, add these options for wallets that require this information for adding a new chain.
 
 ## Custom Styling
 
@@ -1269,44 +1303,47 @@ The Onboard styles can customized via [CSS variables](https://developer.mozilla.
 ```css
 :root {
   /* CUSTOMIZE THE COLOR  PALLETTE */
-  --onboard-white: white;
-  --onboard-black: black;
-  --onboard-primary-1: #2f80ed;
-  --onboard-primary-100: #eff1fc;
-  --onboard-primary-200: #d0d4f7;
-  --onboard-primary-300: #b1b8f2;
-  --onboard-primary-400: #929bed;
-  --onboard-primary-500: #6370e5;
-  --onboard-primary-600: #454ea0;
-  --onboard-primary-700: #323873;
-  --onboard-gray-100: #ebebed;
-  --onboard-gray-200: #c2c4c9;
-  --onboard-gray-300: #999ca5;
-  --onboard-gray-400: #707481;
-  --onboard-gray-500: #33394b;
-  --onboard-gray-600: #242835;
-  --onboard-gray-700: #1a1d26;
-  --onboard-success-100: #d1fae3;
-  --onboard-success-200: #baf7d5;
-  --onboard-success-300: #a4f4c6;
-  --onboard-success-400: #8df2b8;
-  --onboard-success-500: #5aec99;
-  --onboard-success-600: #18ce66;
-  --onboard-success-700: #129b4d;
-  --onboard-danger-100: #ffe5e6;
-  --onboard-danger-200: #ffcccc;
-  --onboard-danger-300: #ffb3b3;
-  --onboard-danger-400: #ff8080;
-  --onboard-danger-500: #ff4f4f;
-  --onboard-danger-600: #cc0000;
-  --onboard-danger-700: #660000;
-  --onboard-warning-100: #ffefcc;
-  --onboard-warning-200: #ffe7b3;
-  --onboard-warning-300: #ffd780;
-  --onboard-warning-400: #ffc74c;
-  --onboard-warning-500: #ffaf00;
-  --onboard-warning-600: #cc8c00;
-  --onboard-warning-700: #664600;
+    --onboard-white: white;
+    --onboard-black: black;
+    --onboard-primary-1: #2F80ED;
+    --onboard-primary-2: #004BFF;
+    --onboard-primary-3: #2565e6;
+    --onboard-primary-100: #a0c7fa;
+    --onboard-primary-200: #76aaf7;
+    --onboard-primary-300: #4e8af2;
+    --onboard-primary-400: #2565e6;
+    --onboard-primary-500: #004BFF;
+    --onboard-primary-600: #0031a6;
+    --onboard-primary-700: #00174d;
+    --onboard-gray-100: #ebebed;
+    --onboard-gray-200: #c2c4c9;
+    --onboard-gray-300: #999ca5;
+    --onboard-gray-400: #797979;
+    --onboard-gray-500: #363636;
+    --onboard-gray-600: #242835;
+    --onboard-gray-700: #1a1d26;
+    --onboard-gray-800: #1A1A1A;
+    --onboard-success-100: #ebfaf3;
+    --onboard-success-200: #cef7e6;
+    --onboard-success-300: #75e6be;
+    --onboard-success-400: #3aa683;
+    --onboard-success-500: #3aa683;
+    --onboard-success-600: #28735b;
+    --onboard-success-700: #1b4d3d;
+    --onboard-danger-100: #fac6be;
+    --onboard-danger-200: #f79e94;
+    --onboard-danger-400: #ee7169;
+    --onboard-danger-500: #d5413b;
+    --onboard-danger-600: #BF1616;
+    --onboard-danger-700: #650c0c;
+    --onboard-warning-100: #f5faa0;
+    --onboard-warning-200: #ffe7b3;
+    --onboard-warning-300: #f5f776;
+    --onboard-warning-400: #f2ef4e;
+    --onboard-warning-500: #e6dc25;
+    --onboard-warning-600: #d9c500;
+    --onboard-warning-700: #a69700;
+    --onboard-warning-800: #736800;
 
   /* CUSTOMIZE ACCOUNT CENTER*/
   --account-center-z-index
@@ -1658,7 +1695,7 @@ const config = {
       },
       build: {
         rollupOptions: {
-          external: ['@web3-onboard/*'],
+          external: ['@subwallet-connect/*'],
           plugins: [nodePolyfills({ crypto: true, http: true })]
         },
         commonjsOptions: {
@@ -1668,9 +1705,8 @@ const config = {
       optimizeDeps: {
         exclude: ['@ethersproject/hash', 'wrtc', 'http'],
         include: [
-          '@web3-onboard/core',
-          '@web3-onboard/gas',
-          '@web3-onboard/sequence',
+          '@subwallet-connect/core',
+          '@subwallet-connect/gas',
           'js-sha3',
           '@ethersproject/bignumber'
         ]
@@ -1682,112 +1718,6 @@ const config = {
 export default config
 ```
 
-### SvelteKit + Vite
-
-Checkout a boilerplate example (here)[https://github.com/blocknative/web3-onboard/tree/develop/examples/with-sveltekit]
-
-Add the following dev dependencies:
-
-`yarn add rollup-plugin-polyfill-node crypto-browserify stream-browserify assert -D`
-
-Then add the following to your `svelte.config.js` file:
-
-```javascript
-import adapter from '@sveltejs/adapter-auto'
-import preprocess from 'svelte-preprocess'
-
-/** @type {import('@sveltejs/kit').Config} */
-const config = {
-  // Consult https://github.com/sveltejs/svelte-preprocess
-  // for more information about preprocessors
-  preprocess: preprocess(),
-
-  kit: {
-    adapter: adapter()
-  }
-}
-
-export default config
-```
-
-Then add the following to your `vite.config.js` file:
-
-```javascript
-import { sveltekit } from '@sveltejs/kit/vite'
-import inject from '@rollup/plugin-inject'
-
-import type { UserConfig } from 'vite'
-import nodePolyfills from 'rollup-plugin-polyfill-node'
-
-const MODE = process.env.NODE_ENV
-const development = MODE === 'development'
-
-/** @type {import('@sveltejs/kit').Config} */
-
-const config: UserConfig = {
-  plugins: [
-    sveltekit(),
-    development &&
-      nodePolyfills({
-        include: [
-          'node_modules/**/*.js',
-          new RegExp('node_modules/.vite/.*js'),
-          'http',
-          'crypto'
-        ]
-      })
-  ],
-  resolve: {
-    alias: {
-      crypto: 'crypto-browserify',
-      stream: 'stream-browserify',
-      assert: 'assert'
-    }
-  },
-  build: {
-    rollupOptions: {
-      external: ['@web3-onboard/*'],
-      plugins: [
-        nodePolyfills({ include: ['crypto', 'http'] }),
-        inject({ Buffer: ['buffer', 'Buffer'] })
-      ]
-    },
-    commonjsOptions: {
-      transformMixedEsModules: true
-    }
-  },
-  optimizeDeps: {
-    exclude: ['@ethersproject/hash', 'wrtc', 'http'],
-    include: [
-      '@web3-onboard/core',
-      '@web3-onboard/gas',
-      '@web3-onboard/sequence',
-      'js-sha3',
-      '@ethersproject/bignumber'
-    ],
-    esbuildOptions: {
-      // Node.js global to browser globalThis
-      define: {
-        global: 'globalThis'
-      }
-    }
-  },
-  define: {
-    global: 'window'
-  }
-}
-
-export default config
-```
-
-If an error presents around `window` being undefined remove the `define.global` block.
-Add this to your `app.html`
-
-```html
-<script>
-  var global = global || window
-</script>
-```
 
 ##### Buffer polyfill
 
@@ -1800,102 +1730,18 @@ globalThis.Buffer = Buffer
 
 See [this github issue](https://github.com/blocknative/web3-onboard/issues/1568#issuecomment-1463963462) for further troubleshooting
 
-### Vite
-
-Checkout a boilerplate example for Vite-React (here)[https://github.com/blocknative/web3-onboard/tree/develop/examples/with-vite-react]
-
-Add the following dev dependencies:
-
-`npm i --save-dev rollup-plugin-polyfill-node crypto-browserify stream-browserify assert`
-
-Then add the following to your `vite.config.js` file:
-
-```javascript
-import inject from '@rollup/plugin-inject'
-
-import nodePolyfills from 'rollup-plugin-polyfill-node'
-
-const MODE = process.env.NODE_ENV
-const development = MODE === 'development'
-
-export default {
-  // other config options
-  plugins: [
-    sveltekit(),
-    development &&
-      nodePolyfills({
-        include: [
-          'node_modules/**/*.js',
-          new RegExp('node_modules/.vite/.*js'),
-          'http',
-          'crypto'
-        ]
-      })
-  ],
-  resolve: {
-    alias: {
-      crypto: 'crypto-browserify',
-      stream: 'stream-browserify',
-      assert: 'assert'
-    }
-  },
-  build: {
-    rollupOptions: {
-      external: ['@web3-onboard/*'],
-      plugins: [
-        nodePolyfills({ include: ['crypto', 'http'] }),
-        inject({ Buffer: ['buffer', 'Buffer'] })
-      ]
-    },
-    commonjsOptions: {
-      transformMixedEsModules: true
-    }
-  },
-  optimizeDeps: {
-    exclude: ['@ethersproject/hash', 'wrtc', 'http'],
-    include: [
-      '@web3-onboard/core',
-      '@web3-onboard/gas',
-      '@web3-onboard/sequence',
-      'js-sha3',
-      '@ethersproject/bignumber'
-    ],
-    esbuildOptions: {
-      // Node.js global to browser globalThis
-      define: {
-        global: 'globalThis'
-      }
-    }
-  },
-  define: {
-    global: 'window'
-  }
-}
-```
-
-### Nuxt.js
-
-Add the following to your `nuxt.config.js`:
-
-```javascript
-build: {
-  standalone: true,
-}
-```
 
 ### Next.js
 
-Checkout a boilerplate example for NextJS v13 (here)[https://github.com/blocknative/web3-onboard/tree/develop/examples/with-nextjs-13]
-
-Checkout a boilerplate example for NextJS (here)[https://github.com/blocknative/web3-onboard/tree/develop/examples/with-nextjs]
+Checkout a boilerplate example for NextJS v13 (here)[https://github.com/Koniverse/SubWallet-Connect/tree/sw-dev/examples/with-nextjs-13]
 
 ## Package Managers
 
 ### npm and yarn
 
-Web3-Onboard will work out of the box with `npm` and `yarn` support.
+Subwallet-Connect will work out of the box with `npm` and `yarn` support.
 
 ### pnpm
 
-We have had issues reported when using `pnpm` as the package manager when working with web3-onboard.
+We have had issues reported when using `pnpm` as the package manager when working with subwallet-connect.
 As we work to understand this new manager more and the issues around it we recommend using `npm` or `yarn` for now.
