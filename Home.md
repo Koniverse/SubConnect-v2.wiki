@@ -147,8 +147,8 @@ For full documentation, check out the README.md for each package or the [docs pa
 
 **SDK Wallets**
 
-- [Arcana](packages/Arcana/README.md)
-- [Coinbase](packages/Coinbase/README.md)
+- [Arcana](https://github.com/Koniverse/SubWallet-Connect/wiki/Arcana)
+- [Coinbase](https://github.com/Koniverse/SubWallet-Connect/wiki/Coinbase)
 - [Trust](packages/trust/README.md)
 - [WalletConnect](packages/walletconnect/README.md)
 - [Safe](packages/gnosis/README.md)
