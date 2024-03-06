@@ -398,12 +398,13 @@ const injected = injectedModule({
     [ProviderLabel.Bitski]: 'unavailable'
   },
   // do a manual sort of injected wallets so that MetaMask and Coinbase are ordered first
+  // Note: Please consider the wallet type condition as some wallets support both Substrate and EVM
   sort: wallets => {
     const metaMask = wallets.find(
-      ({ label }) => label === ProviderLabel.MetaMask
+      ({ label, type }) => label === ProviderLabel.MetaMask && type === 'evm'
     )
     const coinbase = wallets.find(
-      ({ label }) => label === ProviderLabel.Coinbase
+      ({ label, type }) => label === ProviderLabel.Coinbase && type === 'evm'
     )
 
     return (
