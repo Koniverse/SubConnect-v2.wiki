@@ -143,7 +143,7 @@ For full documentation, check out the README.md for each package or the [docs pa
 
 **Hardware Wallets**
 - [Polkadot Vault](https://github.com/Koniverse/SubWallet-Connect/wiki/Polkadot-Vault)
-- [Ledger Polkadot](https://github.com/Koniverse/SubWallet-Connect/wiki/Ledger-Polkadot) 
+- [Ledger Polkadot](https://github.com/Koniverse/SubWallet-Connect/wiki/Ledger%E2%80%90Polkadot) 
 - [Ledger](https://github.com/Koniverse/SubWallet-Connect/wiki/Ledger)
 - [Trezor](https://github.com/Koniverse/SubWallet-Connect/wiki/Trezor)
 - [Keystone](https://github.com/Koniverse/SubWallet-Connect/wiki/Keystone)
