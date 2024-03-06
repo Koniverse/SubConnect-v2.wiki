@@ -1,8 +1,7 @@
 # @subwallet-connect/ledger-polkadot
 
 ## Wallet module for connecting Ledger Substrate hardware wallets to subwallet-connect
- For more information on how to use the Ledger Substrate, please refer to the [@zondax/ledger-polkadot](https://github.com/Zondax/ledger-polkadot) and [@zondax/ledger-kusama](https://github.com/Zondax/ledger-kusama) Web3 app developers can refer to the [Ledger](https://developers.ledger.com/)
- Install
+For more information on using Ledger Substrate, please refer to the [@zondax/ledger-polkadot](https://github.com/Zondax/ledger-polkadot) and [@zondax/ledger-kusama](https://github.com/Zondax/ledger-kusama) Web3 apps. Developers can find instructions in the Ledger Install documentation
 
 `npm i @subwallet-connect/ledger-polkadot`
 
