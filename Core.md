@@ -328,8 +328,8 @@ For example, to update the connect interface language for Metamask, while giving
 ```typescript
 i18n: {
   en: {
-    connect: {
-      connectingWallet: {
+    connect: { 
+      mainText: {
         paragraph: '{wallet, select, MetaMask {{wallet} can only present one account, so connect just the one account you want.} other {Please connect to all of your accounts in {wallet}.}}'
       }
     }
@@ -337,16 +337,17 @@ i18n: {
 }
 ```
 
-MetaMask message:
-<img src="https://github.com/blocknative/web3-onboard/blob/develop/assets/custom-connect-1.png?raw=true" />
+Default Message- with no i18n override:
+<img src="https://github.com/Koniverse/SubWallet-Connect/assets/139972251/4361ca68-de84-4d07-8b7c-6a7187a88194" width="1002px"/>
+
+Metamask message:
+<img src="https://github.com/Koniverse/SubWallet-Connect/assets/139972251/6f29f59e-9095-4693-affc-e9f63559f8af" width="1002px"/>
 
 All other wallets:
-<img src="https://github.com/blocknative/web3-onboard/blob/develop/assets/custom-connect-2.png?raw=true" />
-
-Default Message- with no i18n override:
-<img src="https://github.com/blocknative/web3-onboard/blob/develop/assets/custom-connect-default.png?raw=true" />
+<img src="https://github.com/Koniverse/SubWallet-Connect/assets/139972251/43500f00-ce1f-4cd9-99d1-e3e9f2e622d1" width="1002px"/>
 
 **`containerElements`**
+
 An object mapping for W3O components with the key being the DOM element to mount the specified component to.
 This defines the DOM container element for svelte to attach the component.
 
