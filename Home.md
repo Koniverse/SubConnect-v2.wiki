@@ -109,7 +109,7 @@ if (wallets[0]?.type === 'evm') {
 
   const receipt = await txn.wait()
   console.log(receipt)
-}else if(wallet?.type === 'substrate') {
+}else if(wallets[0]?.type === 'substrate') {
 
   const api = new ApiPromise({
       provider: new WsProvider(ws)
