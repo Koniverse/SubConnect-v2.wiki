@@ -10,7 +10,7 @@ Utilizing the [Web3-Onboard](https://onboard.blocknative.com/)'s evm wallet inte
 
 ```typescript
 import Onboard from '@subwallet-connect/core'
-import SubWalletModule '@subwallet-connect/subwallet-polkadot'
+import SubWalletModule from '@subwallet-connect/subwallet-polkadot'
 
 // initialize the module
 const subWallet= SubWalletModule()
