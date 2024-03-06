@@ -117,7 +117,7 @@ if (wallets[0]?.type === 'evm') {
  api.isReady().then(()=> {
      const transferExtrinsic = api.tx.balances.transferKeepAlive(recipientAddress, amount);
 
-     transferExtrinsic.signAndSend(senderAddress, { signer }, ({ status, txHash }) => {
+     transferExtrinsic.signAndSend(senderAddress, { wallet.signer }, ({ status, txHash }) => {
           if (status.isInBlock) {
             console.log(txHash.toString());
             console.log(`Completed at block hash #${status.asInBlock.toString()}`);
