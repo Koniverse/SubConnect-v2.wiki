@@ -120,7 +120,11 @@ For full documentation, check out the README.md for each package or the [docs pa
 - [Injected](packages/injected/README.md)
 
 **SDK Wallets**
-
+- [SubWallet](https://github.com/Koniverse/SubWallet-Connect/wiki/SubWallet)
+- [SubWallet-Polkadot](https://github.com/Koniverse/SubWallet-Connect/wiki/SubWallet-Polkadot)
+- [WalletConnect-Polkadot](https://github.com/Koniverse/SubWallet-Connect/wiki/WalletConnect-Polkadot)
+- [Talisman](https://github.com/Koniverse/SubWallet-Connect/wiki/Talisman)
+- [Polkadot{.js}](https://github.com/Koniverse/SubWallet-Connect/wiki/Polkadot-Js)
 - [Arcana](https://github.com/Koniverse/SubWallet-Connect/wiki/Arcana)
 - [Coinbase](https://github.com/Koniverse/SubWallet-Connect/wiki/Coinbase)
 - [Trust](https://github.com/Koniverse/SubWallet-Connect/wiki/Trust)
@@ -138,7 +142,8 @@ For full documentation, check out the README.md for each package or the [docs pa
 - [Blocto](https://github.com/Koniverse/SubWallet-Connect/wiki/Blockto)
 
 **Hardware Wallets**
-
+- [Polkadot Vault](https://github.com/Koniverse/SubWallet-Connect/wiki/Polkadot-Vault)
+- [Ledger Polkadot](https://github.com/Koniverse/SubWallet-Connect/wiki/Ledger-Polkadot) 
 - [Ledger](https://github.com/Koniverse/SubWallet-Connect/wiki/Ledger)
 - [Trezor](https://github.com/Koniverse/SubWallet-Connect/wiki/Trezor)
 - [Keystone](https://github.com/Koniverse/SubWallet-Connect/wiki/Keystone)
