@@ -1,12 +1,12 @@
-# @web3-onboard/injected-wallets
+# @subwallet-connect/injected-wallets
 
 ## Quickstart
 
 To allow all injected wallets that are supported, don't pass in any options:
 
 ```javascript
-import Onboard from '@web3-onboard/core'
-import injectedModule from '@web3-onboard/injected-wallets'
+import Onboard from '@subwallet-connect/core'
+import injectedModule from '@subwallet-connect/injected-wallets'
 
 const MAINNET_RPC_URL = 'https://mainnet.infura.io/v3/<INFURA_KEY>'
 
@@ -18,15 +18,35 @@ const onboard = Onboard({
     {
       id: '0x1',
       token: 'ETH',
+      decimal: 18,
       label: 'Ethereum Mainnet',
       rpcUrl: MAINNET_RPC_URL
     },
     {
       id: '0x2105',
       token: 'ETH',
+      decimal: 18
       label: 'Base',
       rpcUrl: 'https://mainnet.base.org'
     }
+  ],
+chainsPolkadot: [
+   {
+      id: '0xe143f23803ac50e8f6f8e62695d1ce9e4e1d68aa36c1cd2cfd15340213f3423e' ,
+      token: 'WND',
+      decimal : 12,
+      label: 'Westend',
+      blockExplorerUrl: 'westend.subscan.io',
+      namespace: 'substrate'
+    },
+    {
+      id: '0x91b171bb158e2d3848fa23a9f1c25182fb8e20313b2c1eb49219da7a70ce90c3',
+      namespace: 'substrate',
+      token: 'DOT',
+      label: 'Polkadot',
+      blockExplorerUrl: `polkadot.api.subscan.io`,
+      decimal: 10
+    },
   ],
   appMetadata: {
     name: 'My App',
@@ -41,7 +61,10 @@ console.log(connectedWallets)
 ```
 
 ### Injected Wallets Supported Natively
-
+- SubWallet - _Desktop & Mobile_
+- SubWalletPolkadot - _Desktop & Mobile_
+- TalismanPolkadot - _Desktop_
+- PolkadotJs - _Desktop_
 - Metamask - _Desktop & Mobile_
 - Binance - _Desktop_
 - Coinbase - _Desktop & Mobile_
@@ -90,7 +113,6 @@ console.log(connectedWallets)
 - Talisman - _Desktop_
 - Ronin Wallet - _Desktop & Mobile_
 - Coin98 Wallet - _Desktop & Mobile_
-- SubWallet - _Desktop & Mobile_
 - Kayros - _Desktop_
 
 ## Filtering Wallets
@@ -98,8 +120,8 @@ console.log(connectedWallets)
 Injected wallets that you do not want to support can be filtered based on the `Platform` the user is on. For example you may not want to support the 'Detected Wallet' that is detected automatically and filter it via all platforms by passing `false`:
 
 ```javascript
-import Onboard from '@web3-onboard/core'
-import injectedModule, { ProviderLabel } from '@web3-onboard/injected-wallets'
+import Onboard from '@subwallet-connect/core'
+import injectedModule, { ProviderLabel } from '@subwallet-connect/injected-wallets'
 
 const MAINNET_RPC_URL = 'https://mainnet.infura.io/v3/<INFURA_KEY>'
 
@@ -118,8 +140,8 @@ const onboard = Onboard({
 Or you may want to only filter the 'Detected Wallet' on a select few platforms:
 
 ```javascript
-import Onboard from '@web3-onboard/core'
-import injectedModule, { ProviderLabel } from '@web3-onboard/injected-wallets'
+import Onboard from '@subwallet-connect/core'
+import injectedModule, { ProviderLabel } from '@subwallet-connect/injected-wallets'
 
 const MAINNET_RPC_URL = 'https://mainnet.infura.io/v3/<INFURA_KEY>'
 
@@ -168,24 +190,95 @@ const equal = {
   // The label that will be displayed in the wallet selection modal
   label: 'Equal',
   // The property on the window where the injected provider is defined
-  // Example: window.ethereum
-  injectedNamespace: 'ethereum',
+  // Example: window.ethereum or window.injectedWeb3
+  injectedNamespace: 'injectedWeb3',
   // A function that returns a bool indicating whether or not the provider is
   // of a certain identity. In this case, a unique property on the provider
   // is used to identify the provider.
   // In most cases this is in the format: `is<provider-name>`.
   // You may also include custom logic here if checking for the property
   // isn't sufficient.
-  checkProviderIdentity: ({ provider }) =>
-    !!provider && !!provider[ProviderIdentityFlag.MetaMask],
+  checkProviderIdentity: ({ provider }) =>({provider}) =>
+    !!provider && !!provider?.injectedWeb3?.[ProviderIdentityFlag.SubWalletDOT],
 
   // A method that returns a string of the wallet icon which will be displayed
   getIcon: async () => (await import('<PATH_TO_ICON>')).default,
-  // Returns a valid EIP1193 provider. In some cases the provider will need to be patched to satisfy the EIP1193 Provider interface
-  getInterface: () => ({
-    provider: window.ethereum
-  }),
+  // Returns a valid SubstrateProvider or EIP1193Provider of provider. In some cases the provider will need to be patched to satisfy the EIP1193 Provider interface
+ //Eg1:
+  getInterface: async (): Promise<WalletInterfaceSubstrate> => {
+    const isInstalled = (extensionName: string) => {
+      const injectedWindow = window as unknown as Window & InjectedWindow;
+      const injectedExtension =
+        injectedWindow?.injectedWeb3[extensionName]
+      return !!injectedExtension;
+    }
+    const getRawExtension = (extensionName: string) => {
+      const injectedWindow = window as unknown as Window & InjectedWindow;
+      return injectedWindow?.injectedWeb3[extensionName];
+    }
+    const emitter = new EventEmitter()
+    const provider: SubstrateProvider = {
+      async enable() {
+        const extensionName = InjectedNameSpace.SubWalletDOT;
+        if (!isInstalled(extensionName)) {
+          return;
+        }
+        try {
+          const injectedExtension = getRawExtension(extensionName);
+
+          if (!injectedExtension || !injectedExtension.enable) {
+            return;
+          }
+
+          const rawExtension = await injectedExtension.enable(DAPP_NAME);
+          if (!rawExtension) {
+            return;
+          }
+          const accounts = await rawExtension.accounts.get();
+
+          return {
+            signer: rawExtension.signer as Signer,
+            metadata: rawExtension.metadata as InjectedMetadata,
+            address: accounts.map(
+              (account) => `${account.address}_${account.name}`
+            )
+          }
+        } catch (e) {
+          console.log('error', (e as Error).message);
+        }
+      },
+      async signDummy(address: string, data: string,
+                      signer: Signer) {
+        if (signer && signer.signRaw) {
+          return (await signer.signRaw({
+            address: address,
+            data: 'This is dummy message',
+            type: 'bytes'
+          })).signature as string;
+        }
+        return '0x0'
+      },
+
+      async request() {},
+
+      async disconnect() {},
+
+      on: emitter.on.bind(emitter),
+      removeListener: emitter.removeListener.bind(emitter)
+
+    }
+
+    return {
+      provider
+    }
+  },
+ /**Eg2: when wallet type is evm 
+   *getInterface: () => ({
+   *   provider: window.ethereum
+   * }),
+ */
   // A list of platforms that this wallet supports
+
   platforms: ['desktop'],
   /**
    * A Url to link users to a download page for the wallet
