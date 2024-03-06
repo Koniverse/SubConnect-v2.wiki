@@ -160,10 +160,9 @@ For full documentation, check out the README.md for each package or the [docs pa
 If you would like to test out the current functionality of Subwallet Connect in a small browser demo, then:
 
 - Clone the repo: `git clone git@github.com:Koniverse/Subwallet-Connect.git`
-- Change in to the sw-test directory: `cd sw-test`
 - Checkout the SubWallet Connect feature branch: `git checkout sw-dev`
-- Install the dependencies: `yarn` (if running a M1 mac - `yarn install-m1-mac`)
-- Run all packages in dev mode: `yarn dev`
+- Install the dependencies: `yarn install` (if running a M1 mac - `yarn install-m1-mac`)
+- Run build all packages in dev mode: `yarn build`
 - Direct to demo/packages : `cd .\packages\demo\`
 - Running start to view demo : `yarn start`
 - To view the demo app in the browser after running the above steps navigate to [http://localhost:8080](http://localhost:8080)
