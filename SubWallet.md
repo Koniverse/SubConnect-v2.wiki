@@ -10,7 +10,7 @@
 
 ```typescript
 import Onboard from '@subwallet-connect/core'
-import SubWalletModule '@subwallet-connect/subwallet'
+import SubWalletModule from '@subwallet-connect/subwallet'
 
 // initialize the module
 const subWallet= SubWalletModule()
