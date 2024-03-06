@@ -132,8 +132,10 @@ An array of Chains that your app supports:
 
 ```typescript
 type Chain = {
-  id: ChainId // hex encoded string, eg '0x1' for Ethereum Mainnet
-  namespace: 'evm'|'substrate' // string indicating chain namespace
+  id: ChainId 
+  // hex encoded string, eg '0x1' for Ethereum Mainnet 
+  // or '0x91b171bb158e2d3848fa23a9f1c25182fb8e20313b2c1eb49219da7a70ce90c3' for Polkadot
+  namespace: 'evm'|'substrate' // string indicating chain namespace, so that it is suitable for the type of wallet.
   // PLEASE NOTE: Some wallets require an rpcUrl, blockExplorerUrl, label, and token for actions such as adding a new chain.
   // It is recommended to include rpcUrl, blockExplorerUrl, label, and token for full functionality.
   rpcUrl?: string // Recommended to include. Used for network requests (eg Alchemy or Infura end point).
@@ -197,8 +199,23 @@ If you need to update your Application Metadata after initialization, you can ca
 
 ```typescript
 onboard.state.actions.updateAppMetadata({
-  logo: `<svg width="100%" height="100%" viewBox="0 0 12 20" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M0 0L0.0100002 6L4 10L0.0100002 14.01L0 20H12V14L8 10L12 6.01V0H0ZM10 14.5V18H2V14.5L6 10.5L10 14.5Z" fill="#929BED"/>
-  </svg>`,
+  icon: `<svg width="100%" height="100%" viewBox="0 0 56 56" fill="none" xmlns="http://www.w3.org/2000/svg">
+         <path d="M28 0C49.2321 0 56 6.76789 56 28C56 49.2321 49.2321 56 28 56C6.76789 56 0 49.2321 0 28C0 6.76789 6.76789 0 28 0Z" 
+         fill="url(#paint0_linear_17356_89945)"/>
+         <g clip-path="url(#clip0_17356_89945)">
+         <path d="M40.0162 23.1073V18.1993L20.1746 10.3158L16.2105 12.3097L16.2314 27.5859L31.076 33.5062L23.1477 36.8498V34.2641L19.5079 32.8007L16.2314 
+         34.3344L16.2314 43.6903L20.1781 45.6842L40.0162 36.8191V30.5307L22.1619 23.4524V19.1579L36.3275 24.7638L40.0162 23.1073Z" fill="white"/>
+        </g>
+        <defs>
+        <linearGradient id="paint0_linear_17356_89945" x1="28" y1="0" x2="28" y2="56" gradientUnits="userSpaceOnUse">
+        <stop stop-color="#004BFF"/>
+        <stop offset="1" stop-color="#4CEAAC"/>
+        </linearGradient>
+        <clipPath id="clip0_17356_89945">
+        <rect width="23.8057" height="35.3684" fill="white" transform="translate(16.2105 10.3158)"/>
+        </clipPath>
+        </defs>
+        </svg>`,
   description: 'Updated Description!'
 })
 ```
@@ -235,13 +252,13 @@ type ConnectModalOptions = {
   /**
    * Customize the link for the `I don't have a wallet` flow shown on the
    * select wallet modal.
-   * Defaults to `https://ethereum.org/en/wallets/find-wallet/#main-content`
+   * Defaults to `https://www.subwallet.app/download.html`
    */
   iDontHaveAWalletLink?: string
   /**
    * Customize the link for the `Where's My Wallet` info pop up shown on the
    * select wallet modal.
-   * Defaults to `https://www.blocknative.com/blog/metamask-wont-connect-web3-wallet-troubleshooting`
+   * Defaults to `https://www.subwallet.app/download.html`
    */
   wheresMyWalletLink?: string
   /**
@@ -255,9 +272,9 @@ type ConnectModalOptions = {
    */
   removeIDontHaveAWalletInfoLink?: boolean
   /**
-   * @deprecated Has no effect unless `@web3-onboard/unstoppable-resolution`
+   * @deprecated Has no effect unless `@subwallet-connect/unstoppable-resolution`
    * package has been added and passed into the web3-onboard initialization
-   * In this case remove the `@web3-onboard/unstoppable-resolution` package
+   * In this case remove the `@subwallet-connect/unstoppable-resolution` package
    * to remove unstoppableDomain resolution support
    */
   disableUDResolution?: boolean
