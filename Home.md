@@ -159,7 +159,7 @@ For full documentation, check out the README.md for each package or the [docs pa
 - [Taho (previously Tally Ho)](https://github.com/Koniverse/SubWallet-Connect/wiki/Taho)
 - [Enkrypt](https://github.com/Koniverse/SubWallet-Connect/wiki/Enkrypt)
 - [Frontier](https://github.com/Koniverse/SubWallet-Connect/wiki/Frontier)
-- [Infinity Wallet](https://github.com/Koniverse/SubWallet-Connect/wiki/InfinityWallet)
+- [Infinity Wallet](https://github.com/Koniverse/SubWallet-Connect/wiki/Infinity-Wallet)
 - [Frame](https://github.com/Koniverse/SubWallet-Connect/wiki/Frame)
 - [Blocto](https://github.com/Koniverse/SubWallet-Connect/wiki/Blockto)
 
