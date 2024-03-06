@@ -26,3 +26,18 @@ const onboard = Onboard({
 const connectedWallets = await onboard.connectWallet()
 console.log(connectedWallets)
 ```
+
+For Substrate extension wallet types, we will also provide signer and metadata to enable interface implementations. Currently, we do not plan to offer requests via the method for this type of wallet.
+
+```typescript
+  export interface WalletModule {
+  //...other property
+  type : 'evm' | 'substrate'
+
+  signer ?: Signer
+
+  metadata ?: InjectedMetadata
+}
+```
+
+
