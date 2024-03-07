@@ -2,6 +2,18 @@
 
 **Providing an efficient and easy solution for connecting Polkadot, Substrate, & Ethereum wallets. Drawing insights from [Blocknative](https://github.com/blocknative)'s [web3-onboard](https://onboard.blocknative.com/), we've enhanced our capabilities for seamless integration with Substrate wallets.**
 
+## Update
+**We have developed the ability to further extend the connection of substrate wallets.**
+**SDK Substrate Wallets**
+- [SubWallet](https://github.com/Koniverse/SubWallet-Connect/wiki/SubWallet)
+- [SubWallet-Polkadot](https://github.com/Koniverse/SubWallet-Connect/wiki/SubWallet%E2%80%90Polkadot)
+- [WalletConnect-Polkadot](https://github.com/Koniverse/SubWallet-Connect/wiki/WalletConnect%E2%80%90Polkadot)
+- [Talisman](https://github.com/Koniverse/SubWallet-Connect/wiki/Talisman)
+- [Polkadot{.js}](https://github.com/Koniverse/SubWallet-Connect/wiki/Polkadot%E2%80%90Js)
+- [Polkadot Vault](https://github.com/Koniverse/SubWallet-Connect/wiki/Polkadot-Vault)
+- [Ledger Polkadot](https://github.com/Koniverse/SubWallet-Connect/wiki/Ledger%E2%80%90Polkadot) 
+
+
 ## Features
 
 - **Minimal Dependencies**: All wallet dependencies are included in separate packages, so you only include the ones you want to use in your app.
