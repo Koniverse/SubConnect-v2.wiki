@@ -1,4 +1,4 @@
-### Quiclk list for substrate
+### Quick List of Substrate Features.
 * [Core](https://github.com/Koniverse/SubWallet-Connect/wiki/Core)
 * [React](https://github.com/Koniverse/SubWallet-Connect/wiki/React)
 * [SubWallet](https://github.com/Koniverse/SubWallet-Connect/wiki/SubWallet)
