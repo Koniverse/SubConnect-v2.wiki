@@ -116,9 +116,10 @@ type InitOptions = {
   /**
    * Defaults to False
    * If you want to connect to walletconnect
-   * you must add your project id of walletconnet.cloud
+   * you must add your project id of [WalletConnect account](https://cloud.walletconnect.com)
    * to popup modal connect
-  projectId?: string
+  */
+  projectId?: string 
 }
 ```
 
