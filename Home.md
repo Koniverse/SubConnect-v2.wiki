@@ -26,7 +26,7 @@
 - **Dynamic Imports**: Supporting multiple wallets in your app requires a lot of dependencies. Onboard dynamically imports a wallet and its dependencies only when the user selects it, so that minimal bandwidth is used.
 
 ## Quickstart
-
+If you're still unsure about following our instructions below, you can run the demo that we have prepared
 Install the core Onboard library, the injected wallets module and optionally ethers js and polkadot js to support browser extension and mobile wallets:
 
 **NPM**
@@ -175,7 +175,7 @@ If you would like to test out the current functionality of Subwallet Connect in 
 - Checkout the SubWallet Connect feature branch: `git checkout sw-dev`
 - Install the dependencies: `yarn install` (if running a M1 mac - `yarn install-m1-mac`)
 - Run build all packages in dev mode: `yarn build`
-- Direct to demo/packages : `cd .\packages\demo\`
+- Direct to package\demo: `cd .\packages\demo\`
 - Running start to view demo : `yarn start`
 - To view the demo app in the browser after running the above steps navigate to [http://localhost:8080](http://localhost:8080)
 
