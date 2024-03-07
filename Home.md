@@ -26,7 +26,7 @@
 - **Dynamic Imports**: Supporting multiple wallets in your app requires a lot of dependencies. Onboard dynamically imports a wallet and its dependencies only when the user selects it, so that minimal bandwidth is used.
 
 ## Quickstart
-**Note**: If you're still unsure about following our instructions below, you can run the [demo] (https://github.com/Koniverse/SubWallet-Connect/wiki#test-out-the-demo-app)that we have prepared. The result is our [Subwallet-Connect](https://w3o-demo.subwallet.app/).
+**Note**: If you're still unsure about following our instructions below, you can run the [demo](https://github.com/Koniverse/SubWallet-Connect/wiki#test-out-the-demo-app) that we have prepared. The result is our [Subwallet-Connect](https://w3o-demo.subwallet.app/).
 Install the core Onboard library, the injected wallets module and optionally ethers js and polkadot js to support browser extension and mobile wallets:
 
 **NPM**
