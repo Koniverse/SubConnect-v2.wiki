@@ -125,11 +125,11 @@ For full documentation, check out the README.md for each package or the [docs pa
 
 **Core Repo**
 
-- [Core](packages/core/README.md)
+- [Core](https://github.com/Koniverse/SubWallet-Connect/wiki/Core)
 
 **Injected Wallets**
 
-- [Injected](packages/injected/README.md)
+- [Injected](https://github.com/Koniverse/SubWallet-Connect/wiki/Injected)
 
 **SDK Wallets**
 - [SubWallet](https://github.com/Koniverse/SubWallet-Connect/wiki/SubWallet)
