@@ -26,7 +26,7 @@
 - **Dynamic Imports**: Supporting multiple wallets in your app requires a lot of dependencies. Onboard dynamically imports a wallet and its dependencies only when the user selects it, so that minimal bandwidth is used.
 
 ## Quickstart
-If you're still unsure about following our instructions below, you can run the demo that we have prepared
+**Note**: If you're still unsure about following our instructions below, you can run the demo that we have prepared
 Install the core Onboard library, the injected wallets module and optionally ethers js and polkadot js to support browser extension and mobile wallets:
 
 **NPM**
