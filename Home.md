@@ -5,7 +5,6 @@
 ## New Update
 **We have developed the ability to further extend the connection of substrate wallets.**
 **SDK Substrate Wallets**
-- [SubWallet](https://github.com/Koniverse/SubWallet-Connect/wiki/SubWallet)
 - [SubWallet-Polkadot](https://github.com/Koniverse/SubWallet-Connect/wiki/SubWallet%E2%80%90Polkadot)
 - [WalletConnect-Polkadot](https://github.com/Koniverse/SubWallet-Connect/wiki/WalletConnect%E2%80%90Polkadot)
 - [Talisman](https://github.com/Koniverse/SubWallet-Connect/wiki/Talisman)
