@@ -10,8 +10,7 @@
 - [Talisman](https://github.com/Koniverse/SubWallet-Connect/wiki/Talisman)
 - [Polkadot{.js}](https://github.com/Koniverse/SubWallet-Connect/wiki/Polkadot%E2%80%90Js)
 - [Polkadot Vault](https://github.com/Koniverse/SubWallet-Connect/wiki/Polkadot-Vault)
-- [Ledger Polkadot](https://github.com/Koniverse/SubWallet-Connect/wiki/Ledger%E2%80%90Polkadot) 
-
+- [Ledger Polkadot](https://github.com/Koniverse/SubWallet-Connect/wiki/Ledger%E2%80%90Polkadot)
 
 ## Features
 
@@ -120,7 +119,7 @@ If you're coming from v1, we've created a [migration guide for you](https://onbo
 
 ## Documentation
 
-For full documentation, check out the README.md for each package or the [docs page here](https://onboard.blocknative.com/docs/overview/introduction#features) from ethereum wallet:
+For full documentation, check out the README.md for each package or the [docs page here](https://github.com/Koniverse/SubWallet-Connect/wiki) from ethereum wallet:
 
 **Core Repo**
 
@@ -179,4 +178,3 @@ If you would like to test out the current functionality of Subwallet Connect in 
 - To view the demo app in the browser after running the above steps navigate to [http://localhost:8080](http://localhost:8080)
 
 ***
-
