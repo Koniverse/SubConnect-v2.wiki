@@ -1,6 +1,6 @@
 # @subwallet-connect/web3auth
 
-## Wallet module for connecting Web3auth to web3-onboard
+## Wallet module for connecting Web3auth to SubConnect
 
 ### Install
 
