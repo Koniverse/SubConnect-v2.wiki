@@ -1,6 +1,6 @@
 # @subwallet-connect/keepkey
 
-## Wallet module for connecting KeepKey hardware wallets to subwallet-connect
+## Wallet module for connecting KeepKey hardware wallets to SubConnect
 
 ### Install
 
