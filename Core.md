@@ -22,8 +22,8 @@ _Tip: Release 1.0.1 moves the default position of the account center from topRig
 
 Checkout our full library of quick start examples for connecting and interacting with EVM based wallets
 
-- **[React](https://github.com/Koniverse/SubWallet-Connect/tree/sw-dev/packages/demo)**
-- **[Nextjs 13](https://github.com/Koniverse/SubWallet-Connect/tree/sw-dev/examples/with-nextjs-13)**
+- **[React](https://github.com/Koniverse/SubConnect-v2/tree/sw-dev/packages/demo)**
+- **[Nextjs 13](https://github.com/Koniverse/SubConnect-v2/tree/sw-dev/examples/with-nextjs-13)**
 
 ## Installation
 
@@ -321,7 +321,7 @@ type Locale = string // eg 'en', 'es'
 type i18nOptions = Record<Locale, i18n>
 ```
 
-To see a list of all of the text values that can be internationalized or replaced, check out the [default en file](https://github.com/Koniverse/SubWallet-Connect/blob/sw-dev/packages/core/src/i18n/en.json).
+To see a list of all of the text values that can be internationalized or replaced, check out the [default en file](https://github.com/Koniverse/SubConnect-v2/blob/sw-dev/packages/core/src/i18n/en.json).
 Onboard is using the [ICU syntax](https://formatjs.io/docs/core-concepts/icu-syntax/) for formatting under the hood.
 
 For example, to update the connect interface language for Metamask, while giving a different message for other wallets, you can include the following:
@@ -339,13 +339,13 @@ i18n: {
 ```
 
 Default Message- with no i18n override:
-<img src="https://github.com/Koniverse/SubWallet-Connect/assets/139972251/4361ca68-de84-4d07-8b7c-6a7187a88194" width="1002px"/>
+<img src="https://github.com/Koniverse/SubConnect-v2/assets/139972251/4361ca68-de84-4d07-8b7c-6a7187a88194" width="1002px"/>
 
 Metamask message:
-<img src="https://github.com/Koniverse/SubWallet-Connect/assets/139972251/6f29f59e-9095-4693-affc-e9f63559f8af" width="1002px"/>
+<img src="https://github.com/Koniverse/SubConnect-v2/assets/139972251/6f29f59e-9095-4693-affc-e9f63559f8af" width="1002px"/>
 
 All other wallets:
-<img src="https://github.com/Koniverse/SubWallet-Connect/assets/139972251/43500f00-ce1f-4cd9-99d1-e3e9f2e622d1" width="1002px"/>
+<img src="https://github.com/Koniverse/SubConnect-v2/assets/139972251/43500f00-ce1f-4cd9-99d1-e3e9f2e622d1" width="1002px"/>
 
 **`containerElements`**
 
@@ -371,7 +371,7 @@ type ContainerElements = {
 **`accountCenter`**
 An object that defines whether the account center UI (default and minimal) is enabled and it's position on the screen. Currently the account center is enabled for both desktop and mobile devices.
 
-<img alt="Account Center UI Component" src="https://github.com/Koniverse/SubWallet-Connect/assets/139972251/86514781-71b2-4b18-913a-d46f49ca4fa6" width="632px" height="1018px"/>
+<img alt="Account Center UI Component" src="https://github.com/Koniverse/SubConnect-v2/assets/139972251/86514781-71b2-4b18-913a-d46f49ca4fa6" width="632px" height="1018px"/>
 
 
 
@@ -432,9 +432,9 @@ type AccountCenterPosition =
 
 Notify is a feature that provides transaction notifications for all connected wallets on the current blockchain. This document will provide you with an overview of Notify and guide you through the process of integrating it into your decentralized application (DApp).
 
-<img alt="Notify UI Components" src="https://github.com/Koniverse/SubWallet-Connect/assets/139972251/9a4c3dbc-e9a3-4e34-810a-dacc5e16d8b6" />
-<img alt="Notify UI Components" src="https://github.com/Koniverse/SubWallet-Connect/assets/139972251/bd4dd43c-4ed6-4da9-9701-f598872b8223" />
-<img alt="Notify UI Components" src="https://github.com/Koniverse/SubWallet-Connect/assets/139972251/7841e431-880d-4001-9bed-3dc0b355ee85" />
+<img alt="Notify UI Components" src="https://github.com/Koniverse/SubConnect-v2/assets/139972251/9a4c3dbc-e9a3-4e34-810a-dacc5e16d8b6" />
+<img alt="Notify UI Components" src="https://github.com/Koniverse/SubConnect-v2/assets/139972251/bd4dd43c-4ed6-4da9-9701-f598872b8223" />
+<img alt="Notify UI Components" src="https://github.com/Koniverse/SubConnect-v2/assets/139972251/7841e431-880d-4001-9bed-3dc0b355ee85" />
 
 
 To enable transaction notifications and updates simply add your Blocknative `apiKey`([sign up for free](https://explorer.blocknative.com/account)) to the web3-onboard configurations as the value to the `apiKey` prop and thats it!
@@ -1734,15 +1734,15 @@ See [this github issue](https://github.com/blocknative/web3-onboard/issues/1568#
 
 ### Next.js
 
-Checkout a boilerplate example for NextJS v13 (here)[https://github.com/Koniverse/SubWallet-Connect/tree/sw-dev/examples/with-nextjs-13]
+Checkout a boilerplate example for NextJS v13 (here)[https://github.com/Koniverse/SubConnect-v2/tree/sw-dev/examples/with-nextjs-13]
 
 ## Package Managers
 
 ### npm and yarn
 
-Subwallet-Connect will work out of the box with `npm` and `yarn` support.
+SubConnect will work out of the box with `npm` and `yarn` support.
 
 ### pnpm
 
-We have had issues reported when using `pnpm` as the package manager when working with subwallet-connect.
+We have had issues reported when using `pnpm` as the package manager when working with SubConnect.
 As we work to understand this new manager more and the issues around it we recommend using `npm` or `yarn` for now.
