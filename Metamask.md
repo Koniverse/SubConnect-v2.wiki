@@ -8,10 +8,10 @@ See [MetaMask SDK Developer Docs](https://docs.metamask.io/wallet/how-to/connect
 
 ### Install
 
-`npm i @web3-onboard/metamask`
+`npm i @subwallet-connect/metamask`
 
 ### If using this package with the `@subwallet-connect/injected-wallets` module
-_When utilizing this package alongside the `@subwallet-connect/injected-wallets` module, ensure to list this package prior to the initialized injected-wallets module within the wallets list of the Web3-Onboard init._ 
+_When utilizing this package alongside the `@subwallet-connect/injected-wallets` module, ensure to list this package prior to the initialized injected-wallets module within the wallets list of the SubConnect init._ 
 _This order prioritizes the SDK when a MetaMask browser wallet is detected, allowing the SDK to take precedence._
 
 ## Options
