@@ -1,6 +1,6 @@
 # @subwallet-connect/magic
 
-## Wallet module for connecting Magic wallets to SubWallet-Connect
+## Wallet module for connecting Magic wallets to SubConnect
 
 ### Login options
 
