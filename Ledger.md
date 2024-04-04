@@ -1,6 +1,6 @@
 # @subwallet-connect/ledger
 
-## Wallet module for connecting Ledger hardware wallets to web3-onboard
+## Wallet module for connecting Ledger hardware wallets to SubConnect
 
 ### Install
 
@@ -18,7 +18,7 @@ type LedgerOptionsWCv2 = {
   projectId: string
   /**
    * List of Optional Chain(s) ID for wallets to support in number format (integer or hex)
-   * Defaults to the chains provided within the web3-onboard init chain property
+   * Defaults to the chains provided within the subconnect init chain property
    */
   requiredChains?: string[] | number[]
   requiredMethods?: string[]
@@ -37,8 +37,8 @@ type LedgerOptions = LedgerOptionsWCv1 | LedgerOptionsWCv2
 ### Usage
 
 ```typescript
-import Onboard from '@web3-onboard/core'
-import ledgerModule from '@web3-onboard/ledger'
+import Onboard from '@subwallet-connect/core'
+import ledgerModule from '@subwallet-connect/ledger'
 
 const ledger = ledgerModule({
   /**
