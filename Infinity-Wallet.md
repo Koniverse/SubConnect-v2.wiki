@@ -1,18 +1,18 @@
 # @web3-onboard/infinity-wallet
 
-## Wallet module for connecting Infinity Wallet through web3-onboard
+## Wallet module for connecting Infinity Wallet through SubConnect
 
-Infinity Wallet SDK wallet module for connecting to Web3-Onboard. Web3-Onboard makes it simple to connect Ethereum hardware and software wallets to your dapp. Features standardized spec compliant web3 providers for all supported wallets, framework agnostic modern javascript UI with code splitting, CSS customization, multi-chain and multi-account support, reactive wallet state subscriptions and real-time transaction state change notifications.
+Infinity Wallet SDK wallet module for connecting to SubConnect. SubConnect makes it simple to connect Ethereum hardware and software wallets to your dapp. Features standardized spec compliant web3 providers for all supported wallets, framework agnostic modern javascript UI with code splitting, CSS customization, multi-chain and multi-account support, reactive wallet state subscriptions and real-time transaction state change notifications.
 
 Checkout the official [Infinity Wallet page](https://infinitywallet.io/) for details.
 
 ### Install
 
 **NPM**
-`npm i @web3-onboard/core @web3-onboard/infinity-wallet`
+`npm i @subwallet-connect/core @subwallet-connect/infinity-wallet`
 
 **Yarn**
-`yarn add @web3-onboard/core @web3-onboard/infinity-wallet`
+`yarn add @subwallet-connect/core @subwallet-connect/infinity-wallet`
 
 ## Usage
 
