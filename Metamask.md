@@ -1,7 +1,7 @@
 # @subwallet-connect/metamask
 
-## Wallet module for connecting MetaMask Wallet SDK to subwallet-connect
-The MetaMask SubWallet-Connect module provides a reliable, secure, and seamless connection from your dapp to the MetaMask browser extension and MetaMask Mobile.
+## Wallet module for connecting MetaMask Wallet SDK to SubConnect
+The MetaMask SubConnect module provides a reliable, secure, and seamless connection from your dapp to the MetaMask browser extension and MetaMask Mobile.
 See [MetaMask SDK Developer Docs](https://docs.metamask.io/wallet/how-to/connect/set-up-sdk/)
 
 ![MetaMask SDK ConnectionFlow](https://github.com/blocknative/web3-onboard/blob/develop/assets/metaMaskSDK-connect.gif?raw=true 'MetaMask SDK ConnectionFlow')
