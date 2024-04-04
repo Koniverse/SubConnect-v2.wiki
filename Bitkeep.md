@@ -1,10 +1,10 @@
 # @subwallet-connect/bitkeep
 
-## (Deprecated) Wallet module for connecting Bitkeep to SubWallet-Connect
+## (Deprecated) Wallet module for connecting Bitkeep to SubConnect
 _Use [@subwallet-connect/bitget](https://www.npmjs.com/package/@subwallet-connect/bitget)_
 
-## Wallet module for connecting Bitkeep Wallet through subwallet-connect
-Bitkeep Wallet SDK wallet module for connecting to SubWallet-Connect and Web3-Onboard. Web3-Onboard makes it simple to connect Ethereum hardware and software wallets to your dapp. Features standardized spec compliant web3 providers for all supported wallets, framework agnostic modern javascript UI with code splitting, CSS customization, multi-chain and multi-account support, reactive wallet state subscriptions and real-time transaction state change notifications.
+## Wallet module for connecting Bitkeep Wallet through SubConnect
+Bitkeep Wallet SDK wallet module for connecting to SubConnect and Web3-Onboard. Web3-Onboard makes it simple to connect Ethereum hardware and software wallets to your dapp. Features standardized spec compliant web3 providers for all supported wallets, framework agnostic modern javascript UI with code splitting, CSS customization, multi-chain and multi-account support, reactive wallet state subscriptions and real-time transaction state change notifications.
 
 ### Install
 
