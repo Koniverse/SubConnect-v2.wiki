@@ -1,6 +1,6 @@
 # @subwallet-connect/coinbase
 
-## Wallet module for connecting Coinbase Wallet SDK to subwallet-connect
+## Wallet module for connecting Coinbase Wallet SDK to SubConnect
 See [Coinbase Wallet Developer Docs](https://docs.cloud.coinbase.com/wallet-sdk/docs)
 
 ### Install
