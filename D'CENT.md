@@ -1,6 +1,6 @@
 # @subwallet-connect/dcent
 
-## Wallet module for connecting D'CENT hardware wallets to subwallet-connect
+## Wallet module for connecting D'CENT hardware wallets to SubConnect
 
 ### Install
 
