@@ -1,6 +1,6 @@
 # @subwallet-connect/subwallet
 
-[Subwallet-Connect](https://w3o-demo.subwallet.app/) and [Web3-Onboard](https://onboard.blocknative.com/) is an open-source, framework-agnostic JavaScript library to onboard users to web3 apps.
+[SubConnect](https://w3o-demo.subwallet.app/) and [Web3-Onboard](https://onboard.blocknative.com/) is an open-source, framework-agnostic JavaScript library to onboard users to web3 apps.
 
 ### Install
 
