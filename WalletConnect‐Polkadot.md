@@ -1,6 +1,6 @@
 # @subwallet-connect/walletconnect-polkadot
 
-## Wallet module for connecting Wallet Connect Substrate to subwallet-connect
+## Wallet module for connecting Wallet Connect Substrate to SubConnect
 
 ### Install
 
@@ -15,7 +15,7 @@ type WalletConnectOptions = {
    */
   projectId: string
   /**
-   * Defaults to `appMetadata.explore` that is supplied to the subwallet-connect init
+   * Defaults to `appMetadata.explore` that is supplied to the SubConnect init
    * Strongly recommended to provide atleast one URL as it is required by some wallets (i.e. MetaMask)
    * To connect with walletconnect
    */
@@ -27,7 +27,7 @@ type WalletConnectOptions = {
   requiredChains?: number[] | undefined
   /**
    * List of Optional Chain(s) genesis hash for wallets to support in hex format  
-   * Defaults to the chains provided within the subwallet-connect init chain property
+   * Defaults to the chains provided within the SubConnect init chain property
    */
   optionalChains?: number[] | undefined
   /**
