@@ -1,6 +1,6 @@
 # @subwallet-connect/fortmatic
 
-## Wallet module for connecting Fortmatic to subwallet-connect
+## Wallet module for connecting Fortmatic to SubConnect
 
 ### Install
 
