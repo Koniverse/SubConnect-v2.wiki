@@ -1,6 +1,6 @@
 # @subwallet-connect/gnosis
 
-## Wallet module for connecting Safe to subwallet-connect
+## Wallet module for connecting Safe to SubConnect
 
 ### Install
 
@@ -37,8 +37,8 @@ console.log(connectedWallets)
 ## Customizing Safe Transaction Gas
 
 If you are looking to set the `gasLimit` of a transaction within Safe, the gas properties within the transaction WILL BE IGNORED.
-Instead you will need to use the `safeTxGas` prop AND the subwallet-connect Safe instance that is exposed through the provider to send along the transaction.
-The Safe sdk instance exposed by the subwallet-connect must be used to set the `safeTxGas` prop and send the transaction.
+Instead you will need to use the `safeTxGas` prop AND the SubConnect Safe instance that is exposed through the provider to send along the transaction.
+The Safe sdk instance exposed by the SubConnect must be used to set the `safeTxGas` prop and send the transaction.
 Check [Safe docs](https://github.com/safe-global/safe-contracts/blob/a6504a9afdeac186a8cdb29ad68b189523c80eda/docs/safe_tx_gas.md) for full detail as it can be a bit confusing.
 An example of accessing the Safe SDK instance and sending a transaction can be found below.
 
@@ -52,7 +52,7 @@ const params = {
   safeTxGas: 5000000,
 };
 
-// wallet is the provider exposed by subwallet-connect after the Safe wallet is connected
+// wallet is the provider exposed by SubConnect after the Safe wallet is connected
 let trans = await wallet.instance.txs.send({txs:[tx], params})
 ```
 
