@@ -1,6 +1,6 @@
 # @subwallet-connect/blocto
 
-## Wallet module for connecting Blocto SDK to subwallet-connect
+## Wallet module for connecting Blocto SDK to SubConnect
 
 See [Blocto Developer Docs](https://docs.blocto.app/blocto-sdk/javascript-sdk/evm-sdk)
 
