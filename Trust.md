@@ -1,16 +1,16 @@
-# @web3-onboard/trust
+# @subwallet-connect/trust
 
-## Wallet module for connecting Trust Wallet through web3-onboard
+## Wallet module for connecting Trust Wallet through Subconnect
 
-Trust Wallet SDK wallet module for connecting to Web3-Onboard. Web3-Onboard makes it simple to connect Ethereum hardware and software wallets to your dapp. Features standardized spec compliant web3 providers for all supported wallets, framework agnostic modern javascript UI with code splitting, CSS customization, multi-chain and multi-account support, reactive wallet state subscriptions and real-time transaction state change notifications.
+Trust Wallet SDK wallet module for connecting to Subconnect. Subconnect makes it simple to connect Ethereum hardware and software wallets to your dapp. Features standardized spec compliant web3 providers for all supported wallets, framework agnostic modern javascript UI with code splitting, CSS customization, multi-chain and multi-account support, reactive wallet state subscriptions and real-time transaction state change notifications.
 
 ### Install
 
 **NPM**
-`npm i @web3-onboard/core @web3-onboard/trust`
+`npm i @subwallet-connect/core @subwallet-connect/trust`
 
 **Yarn**
-`yarn add @web3-onboard/core @web3-onboard/trust`
+`yarn add @subwallet-connect/core @subwallet-connect/trust`
 
 ## Usage
 
