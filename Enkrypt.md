@@ -1,6 +1,6 @@
 # @subwallet-connect/enkrypt
 
-## Wallet module for connecting Enkrypt wallet through subwallet-connect
+## Wallet module for connecting Enkrypt wallet through SubConnect
 
 ### Install
 
