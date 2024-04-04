@@ -1,6 +1,6 @@
 # @subwallet-connect/mew
 
-## (Deprecated) Wallet module for connecting WalletLink to subwallet-connect
+## (Deprecated) Wallet module for connecting WalletLink to SubConnect
 
 ### Install
 
@@ -30,7 +30,7 @@ const connectedWallets = await onboard.connectWallet()
 console.log(connectedWallets)
 ```
 
-## Wallet module for connecting Mew wallet to web3-onboard
+## Wallet module for connecting Mew wallet to SubConnect
 
 ### Install
 
