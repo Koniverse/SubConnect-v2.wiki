@@ -1,16 +1,16 @@
-## SubWallet-Connect
+## SubConnect
 
 **Providing an efficient and easy solution for connecting Polkadot, Substrate, & Ethereum wallets. Drawing insights from [Blocknative](https://github.com/blocknative)'s [web3-onboard](https://onboard.blocknative.com/), we've enhanced our capabilities for seamless integration with Substrate wallets.**
 
 ## New Update
 **We have developed the ability to further extend the connection of substrate wallets.**
 **SDK Substrate Wallets**
-- [SubWallet-Polkadot](https://github.com/Koniverse/SubWallet-Connect/wiki/SubWallet%E2%80%90Polkadot)
-- [WalletConnect-Polkadot](https://github.com/Koniverse/SubWallet-Connect/wiki/WalletConnect%E2%80%90Polkadot)
-- [Talisman](https://github.com/Koniverse/SubWallet-Connect/wiki/Talisman)
-- [Polkadot{.js}](https://github.com/Koniverse/SubWallet-Connect/wiki/Polkadot%E2%80%90Js)
-- [Polkadot Vault](https://github.com/Koniverse/SubWallet-Connect/wiki/Polkadot-Vault)
-- [Ledger Polkadot](https://github.com/Koniverse/SubWallet-Connect/wiki/Ledger%E2%80%90Polkadot)
+- [SubWallet-Polkadot](https://github.com/Koniverse/SubConnect-v2/wiki/SubWallet%E2%80%90Polkadot)
+- [WalletConnect-Polkadot](https://github.com/Koniverse/SubConnect-v2/wiki/WalletConnect%E2%80%90Polkadot)
+- [Talisman](https://github.com/Koniverse/SubConnect-v2/wiki/Talisman)
+- [Polkadot{.js}](https://github.com/Koniverse/SubConnect-v2/wiki/Polkadot%E2%80%90Js)
+- [Polkadot Vault](https://github.com/Koniverse/SubConnect-v2/wiki/Polkadot-Vault)
+- [Ledger Polkadot](https://github.com/Koniverse/SubConnect-v2/wiki/Ledger%E2%80%90Polkadot)
 
 ## Features
 
@@ -24,23 +24,23 @@
 - **Dynamic Imports**: Supporting multiple wallets in your app requires a lot of dependencies. Onboard dynamically imports a wallet and its dependencies only when the user selects it, so that minimal bandwidth is used.
 
 ## Quickstart
-**Note**: If you're still unsure about following our instructions below, you can run the [demo](https://github.com/Koniverse/SubWallet-Connect/wiki#test-out-the-demo-app) that we have prepared. The result is our [SubWallet-Connect](https://w3o-demo.subwallet.app/).
+**Note**: If you're still unsure about following our instructions below, you can run the [demo](https://github.com/Koniverse/SubConnect-v2/wiki#test-out-the-demo-app) that we have prepared. The result is our [SubConnect-v2](https://w3o-demo.subwallet.app/).
 Install the core Onboard library, the injected wallets module and optionally ethers js and polkadot js to support browser extension and mobile wallets:
 
 **NPM**
-`npm i @subwallet-connect/core @subwallet-connect/injected-wallets ethers `
+`npm i @SubConnect-v2/core @SubConnect-v2/injected-wallets ethers `
 
 **Yarn**
-`yarn add @subwallet-connect/core @subwallet-connect/injected-wallets ethers @polkadot/extension-inject`
+`yarn add @SubConnect-v2/core @SubConnect-v2/injected-wallets ethers @polkadot/extension-inject`
 
 Then initialize in your app:
 
 ```typescript
-import Onboard from '@subwallet-connect/core';
-import injectedModule from '@subwallet-connect/injected-wallets';
-import subwalletModule from '@subwallet-connect/subwallet';
-import subwalletPolkadotModule from '@subwallet-connect/subwallet-polkadot';
-import type {EIP1193Provider, SubstrateProvider} from "@subwallet-connect/common";
+import Onboard from '@SubConnect-v2/core';
+import injectedModule from '@SubConnect-v2/injected-wallets';
+import subwalletModule from '@SubConnect-v2/subwallet';
+import subwalletPolkadotModule from '@SubConnect-v2/subwallet-polkadot';
+import type {EIP1193Provider, SubstrateProvider} from "@SubConnect-v2/common";
 import {ethers} from 'ethers';
 import {ApiPromise, WsProvider} from '@polkadot/api';
 
@@ -114,57 +114,57 @@ if (wallet?.type === 'evm') {
 
 ## Documentation
 
-For full documentation, check out the README.md for each package or the [docs page here](https://github.com/Koniverse/SubWallet-Connect/wiki) from ethereum wallet:
+For full documentation, check out the README.md for each package or the [docs page here](https://github.com/Koniverse/SubConnect-v2/wiki) from ethereum wallet:
 
 **Core Repo**
 
-- [Core](https://github.com/Koniverse/SubWallet-Connect/wiki/Core)
+- [Core](https://github.com/Koniverse/SubConnect-v2/wiki/Core)
 
 **Injected Wallets**
 
-- [Injected](https://github.com/Koniverse/SubWallet-Connect/wiki/Injected)
+- [Injected](https://github.com/Koniverse/SubConnect-v2/wiki/Injected)
 
 **SDK Wallets**
-- [SubWallet](https://github.com/Koniverse/SubWallet-Connect/wiki/SubWallet)
-- [SubWallet-Polkadot](https://github.com/Koniverse/SubWallet-Connect/wiki/SubWallet%E2%80%90Polkadot)
-- [WalletConnect-Polkadot](https://github.com/Koniverse/SubWallet-Connect/wiki/WalletConnect%E2%80%90Polkadot)
-- [Talisman](https://github.com/Koniverse/SubWallet-Connect/wiki/Talisman)
-- [Polkadot{.js}](https://github.com/Koniverse/SubWallet-Connect/wiki/Polkadot%E2%80%90Js)
-- [Arcana](https://github.com/Koniverse/SubWallet-Connect/wiki/Arcana)
-- [Coinbase](https://github.com/Koniverse/SubWallet-Connect/wiki/Coinbase)
-- [Trust](https://github.com/Koniverse/SubWallet-Connect/wiki/Trust)
-- [WalletConnect](https://github.com/Koniverse/SubWallet-Connect/wiki/WalletConnect)
-- [Magic](https://github.com/Koniverse/SubWallet-Connect/wiki/Magic)
-- [Fortmatic](https://github.com/Koniverse/SubWallet-Connect/wiki/Fortmatic)
-- [Portis](https://github.com/Koniverse/SubWallet-Connect/wiki/Portis)
-- [MEW-Wallet](https://github.com/Koniverse/SubWallet-Connect/wiki/Mew)
-- [Web3Auth](https://github.com/Koniverse/SubWallet-Connect/wiki/Web3Auth)
-- [Taho (previously Tally Ho)](https://github.com/Koniverse/SubWallet-Connect/wiki/Taho)
-- [Enkrypt](https://github.com/Koniverse/SubWallet-Connect/wiki/Enkrypt)
-- [Frontier](https://github.com/Koniverse/SubWallet-Connect/wiki/Frontier)
-- [Infinity Wallet](https://github.com/Koniverse/SubWallet-Connect/wiki/Infinity-Wallet)
-- [Frame](https://github.com/Koniverse/SubWallet-Connect/wiki/Frame)
-- [Blocto](https://github.com/Koniverse/SubWallet-Connect/wiki/Blockto)
+- [SubWallet](https://github.com/Koniverse/SubConnect-v2/wiki/SubWallet)
+- [SubWallet-Polkadot](https://github.com/Koniverse/SubConnect-v2/wiki/SubWallet%E2%80%90Polkadot)
+- [WalletConnect-Polkadot](https://github.com/Koniverse/SubConnect-v2/wiki/WalletConnect%E2%80%90Polkadot)
+- [Talisman](https://github.com/Koniverse/SubConnect-v2/wiki/Talisman)
+- [Polkadot{.js}](https://github.com/Koniverse/SubConnect-v2/wiki/Polkadot%E2%80%90Js)
+- [Arcana](https://github.com/Koniverse/SubConnect-v2/wiki/Arcana)
+- [Coinbase](https://github.com/Koniverse/SubConnect-v2/wiki/Coinbase)
+- [Trust](https://github.com/Koniverse/SubConnect-v2/wiki/Trust)
+- [WalletConnect](https://github.com/Koniverse/SubConnect-v2/wiki/WalletConnect)
+- [Magic](https://github.com/Koniverse/SubConnect-v2/wiki/Magic)
+- [Fortmatic](https://github.com/Koniverse/SubConnect-v2/wiki/Fortmatic)
+- [Portis](https://github.com/Koniverse/SubConnect-v2/wiki/Portis)
+- [MEW-Wallet](https://github.com/Koniverse/SubConnect-v2/wiki/Mew)
+- [Web3Auth](https://github.com/Koniverse/SubConnect-v2/wiki/Web3Auth)
+- [Taho (previously Tally Ho)](https://github.com/Koniverse/SubConnect-v2/wiki/Taho)
+- [Enkrypt](https://github.com/Koniverse/SubConnect-v2/wiki/Enkrypt)
+- [Frontier](https://github.com/Koniverse/SubConnect-v2/wiki/Frontier)
+- [Infinity Wallet](https://github.com/Koniverse/SubConnect-v2/wiki/Infinity-Wallet)
+- [Frame](https://github.com/Koniverse/SubConnect-v2/wiki/Frame)
+- [Blocto](https://github.com/Koniverse/SubConnect-v2/wiki/Blockto)
 
 **Hardware Wallets**
-- [Polkadot Vault](https://github.com/Koniverse/SubWallet-Connect/wiki/Polkadot-Vault)
-- [Ledger Polkadot](https://github.com/Koniverse/SubWallet-Connect/wiki/Ledger%E2%80%90Polkadot) 
-- [Ledger](https://github.com/Koniverse/SubWallet-Connect/wiki/Ledger)
-- [Trezor](https://github.com/Koniverse/SubWallet-Connect/wiki/Trezor)
-- [Keystone](https://github.com/Koniverse/SubWallet-Connect/wiki/Keystone)
-- [KeepKey](https://github.com/Koniverse/SubWallet-Connect/wiki/KeepKey)
-- [D'CENT](https://github.com/Koniverse/SubWallet-Connect/wiki/D'CENT)
+- [Polkadot Vault](https://github.com/Koniverse/SubConnect-v2/wiki/Polkadot-Vault)
+- [Ledger Polkadot](https://github.com/Koniverse/SubConnect-v2/wiki/Ledger%E2%80%90Polkadot) 
+- [Ledger](https://github.com/Koniverse/SubConnect-v2/wiki/Ledger)
+- [Trezor](https://github.com/Koniverse/SubConnect-v2/wiki/Trezor)
+- [Keystone](https://github.com/Koniverse/SubConnect-v2/wiki/Keystone)
+- [KeepKey](https://github.com/Koniverse/SubConnect-v2/wiki/KeepKey)
+- [D'CENT](https://github.com/Koniverse/SubConnect-v2/wiki/D'CENT)
 
 **Frameworks**
 
-- [React](https://github.com/Koniverse/SubWallet-Connect/wiki/React)
+- [React](https://github.com/Koniverse/SubConnect-v2/wiki/React)
 
 
 ## Test out the demo app
 
 If you would like to test out the current functionality of SubWallet Connect in a small browser demo, then:
 
-- Clone the repo: `git clone git@github.com:Koniverse/SubWallet-Connect.git`
+- Clone the repo: `git clone git@github.com:Koniverse/SubConnect-v2.git`
 - Checkout the SubWallet Connect feature branch: `git checkout sw-dev`
 - Install the dependencies: `yarn install` (if running a M1 mac - `yarn install-m1-mac`)
 - Run build all packages in dev mode: `yarn build`
