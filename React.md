@@ -1,7 +1,7 @@
 
 # @subwallet-connect/react
 
-A collection of React hooks for implementing subwallet-connect in to a React project
+A collection of React hooks for implementing SubConnect in to a React project
 
 ## Quickstart with Injected Wallets, Ethers Provider and Substrate Provider
 
@@ -120,7 +120,7 @@ const web3Onboard = init({
   appMetadata: {
     name: 'SubConnect Demo',
     icon: '<svg>App Icon</svg>',
-    description: 'A demo of SubWallet-Connect.'
+    description: 'A demo of SubConnect.'
   }
 })
 
@@ -137,7 +137,7 @@ export default MyApp
 
 ## `init`
 
-The `init` function must be called before any hooks can be used. The `init` function just initializes `web3-onboard` and makes it available for all hooks to use. For reference check out the [initialization docs for `@subwallet-connect/core`](../core/README.md#initialization)
+The `init` function must be called before any hooks can be used. The `init` function just initializes `web3-onboard` and makes it available for all hooks to use. For reference check out the [initialization docs for `@SubConnect-v2/core`](../core/README.md#initialization)
 
 ## `useConnectWallet`
 
@@ -248,7 +248,7 @@ const [
 
 This hook allows the dev to access all notifications if enabled, send custom notifications and update notify <enable/disable & update transactionHandler function>
 **note** requires an API key be added to the initialization, enabled by default if API key exists
-For full Notification documentation please see [Notify section within the `@subwallet-connect/core` docs](../core/README.md#options)
+For full Notification documentation please see [Notify section within the `@SubConnect-v2/core` docs](../core/README.md#options)
 
 ```typescript
 type UseNotifications = (): [
