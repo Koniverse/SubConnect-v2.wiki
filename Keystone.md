@@ -1,6 +1,6 @@
 # @subwallet-connect/keystone
 
-## Wallet module for connecting Keystone hardware wallets to web3-onboard
+## Wallet module for connecting Keystone hardware wallets to SubConnect
 
 ### Install
 
