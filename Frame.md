@@ -1,6 +1,6 @@
 # @subwallet-connect/frame
 
-## Wallet module for connecting Frame to web3-onboard
+## Wallet module for connecting Frame to SubConnect
 
 [Frame](https://frame.sh/) is a privacy focused EVM desktop wallet, enabling a secure system-wide interface to your chains and web3 accounts.
 
