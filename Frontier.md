@@ -1,8 +1,8 @@
 # @subwallet-connect/frontier
 
-## Wallet module for connecting Frontier Wallet through subwallet-connect
+## Wallet module for connecting Frontier Wallet through SubConnect
 
-Frontier Wallet SDK wallet module for connecting to SubWallet-Connect and Web3-Onboard. Web3-Onboard makes it simple to connect Ethereum hardware and software wallets to your dapp. Features standardized spec compliant web3 providers for all supported wallets, framework agnostic modern javascript UI with code splitting, CSS customization, multi-chain and multi-account support, reactive wallet state subscriptions and real-time transaction state change notifications.
+Frontier Wallet SDK wallet module for connecting to SubConnect and Web3-Onboard. Web3-Onboard makes it simple to connect Ethereum hardware and software wallets to your dapp. Features standardized spec compliant web3 providers for all supported wallets, framework agnostic modern javascript UI with code splitting, CSS customization, multi-chain and multi-account support, reactive wallet state subscriptions and real-time transaction state change notifications.
 
 ### Install
 
