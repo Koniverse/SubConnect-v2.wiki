@@ -60,15 +60,15 @@ const gasBlockPrices = await gas.get({
 ```
 
 
-## Usage with SubWallet-Connect wallet Connect and Ethers.js
+## Usage with SubConnect wallet Connect and Ethers.js
 
-This example assumes you have already setup subwallet-connect to connect wallets to your dapp. 
-For more information see [subwallet-connect docs](https://onboard.blocknative.com/docs/modules/core#install).
+This example assumes you have already setup SubConnect to connect wallets to your dapp. 
+For more information see [SubConnect docs](https://onboard.blocknative.com/docs/modules/core#install).
 ```ts
 import gas from '@subwallet-connect/gas'
 import { ethers } from 'ethers'
 
-// Set provider using the SubWallet-Connect wallet.provider instance from the connected wallet
+// Set provider using the SubConnect wallet.provider instance from the connected wallet
 let provider = new ethers.providers.Web3Provider(wallet.provider, 'any')
 let bnGasPrices
 
