@@ -1,6 +1,6 @@
 # @subwallet-connect/taho (Taho previously named Tally Ho wallet)
 
-## Wallet module for connecting Taho (Previously named Tally Ho wallet) Wallet to subwallet-connect
+## Wallet module for connecting Taho (Previously named Tally Ho wallet) Wallet to SubConnect
 See [Taho Developer Docs](https://docs.tally.cash/tally/developers/integrating-dapps)
 
 ### Install
