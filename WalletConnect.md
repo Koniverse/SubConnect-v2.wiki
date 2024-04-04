@@ -1,6 +1,6 @@
 # @subwallet-connect/walletconnect
 
-## Wallet module for connecting Wallet Connect to web3-onboard
+## Wallet module for connecting Wallet Connect to SubConnect
 
 ### Install
 
@@ -15,7 +15,7 @@ type WalletConnectOptions = {
    */
   projectId: string
   /**
-   * Defaults to `appMetadata.explore` that is supplied to the web3-onboard init
+   * Defaults to `appMetadata.explore` that is supplied to the SubConnect init
    * Strongly recommended to provide atleast one URL as it is required by some wallets (i.e. MetaMask)
    * To connect with walletconnect
    */
@@ -27,7 +27,7 @@ type WalletConnectOptions = {
   requiredChains?: number[] | undefined
   /**
    * List of Optional Chain(s) ID for wallets to support in number format (integer or hex)
-   * Defaults to the chains provided within the web3-onboard init chain property
+   * Defaults to the chains provided within the SubConnect init chain property
    */
   optionalChains?: number[] | undefined
   /**
@@ -54,8 +54,8 @@ type WalletConnectOptions = {
 ## Usage
 
 ```typescript
-import Onboard from '@web3-onboard/core'
-import walletConnectModule from '@web3-onboard/walletconnect'
+import Onboard from '@subwallet-connect/core'
+import walletConnectModule from '@subwallet-connect/walletconnect'
 
 const wcInitOptions = {
   /**
@@ -71,7 +71,7 @@ const wcInitOptions = {
    */
   optionalChains: [42161, 8453, 10, 137, 56],
   /**
-   * Defaults to `appMetadata.explore` that is supplied to the web3-onboard init
+   * Defaults to `appMetadata.explore` that is supplied to the subconnect init
    * Strongly recommended to provide atleast one URL as it is required by some wallets (i.e. MetaMask)
    * To connect with WalletConnect
    */
