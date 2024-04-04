@@ -1,6 +1,6 @@
 # @subwallet-connect/trezor
 
-## Wallet module for connecting Trezor hardware wallets to subwallet-connect
+## Wallet module for connecting Trezor hardware wallets to SubConnect
 
 ### Install
 
