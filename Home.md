@@ -28,19 +28,19 @@
 Install the core Onboard library, the injected wallets module and optionally ethers js and polkadot js to support browser extension and mobile wallets:
 
 **NPM**
-`npm i @SubConnect-v2/core @SubConnect-v2/injected-wallets ethers `
+`npm i @subwallet-connect/core @subwallet-connect/injected-wallets ethers `
 
 **Yarn**
-`yarn add @SubConnect-v2/core @SubConnect-v2/injected-wallets ethers @polkadot/extension-inject`
+`yarn add @subwallet-connect/core @subwallet-connect/injected-wallets ethers @polkadot/extension-inject`
 
 Then initialize in your app:
 
 ```typescript
-import Onboard from '@SubConnect-v2/core';
-import injectedModule from '@SubConnect-v2/injected-wallets';
-import subwalletModule from '@SubConnect-v2/subwallet';
-import subwalletPolkadotModule from '@SubConnect-v2/subwallet-polkadot';
-import type {EIP1193Provider, SubstrateProvider} from "@SubConnect-v2/common";
+import Onboard from '@subwallet-connect/core';
+import injectedModule from '@subwallet-connect/injected-wallets';
+import subwalletModule from '@subwallet-connect/subwallet';
+import subwalletPolkadotModule from '@subwallet-connect/subwallet-polkadot';
+import type {EIP1193Provider, SubstrateProvider} from "@subwallet-connect/common";
 import {ethers} from 'ethers';
 import {ApiPromise, WsProvider} from '@polkadot/api';
 
